@@ -1,8 +1,15 @@
 {
-  "schema_version": 1,
-  "phase": "E0",
-  "title": "Min-sum BP micro-lab on Hamming [7,4]",
-  "framing": "Classical min-sum BP micro-lab on Hamming [7,4] H; optional OSD-0; not HaPPY; not a threshold study",
+  "schema_version": 2,
+  "phase": "E0.1+E1",
+  "title": "Min-sum BP micro-lab on Hamming [7,4] with OSD-0/OSD-1",
+  "framing": "Classical min-sum BP micro-lab on Hamming [7,4] H; OSD-0/OSD-1 list completion; not HaPPY; not a threshold study. GE = unique recoverability via rank(H_E); BP = codeword match under this channel; OSD = syndrome-valid completion (optionally codeword match). Metrics are not interchangeable.",
+  "metric_definitions": {
+    "ge_unique_recoverability": "rank(H_E) == |E| over GF(2); unique erasure solution",
+    "bp_codeword_match": "BP hard decision equals true all-zero codeword and syndrome zero",
+    "bp_osd0_syndrome_valid": "OSD-0 produced a syndrome-valid vector (list completion)",
+    "bp_osd1_syndrome_valid": "OSD-1 produced a syndrome-valid vector",
+    "bp_osd1_codeword_match": "OSD-1 best candidate equals all-zero true word"
+  },
   "code": "Hamming_[7,4]",
   "H_shape": [
     3,
@@ -50,10 +57,18 @@
     "order": 0,
     "singular_safeguard": true,
     "singular_smoke_ok": true,
-    "note": "OSD-0 only after BP failure; syndrome-valid attempt, not ML."
+    "note": "OSD-0 syndrome-valid attempt; not ML."
+  },
+  "osd1": {
+    "enabled": true,
+    "order": 1,
+    "free_bit_order": "increasing_|LLR|_least_reliable_first",
+    "score": "dot(x, llrs) lower better under zero-biased channel",
+    "note": "Order-1 list completion; not ML; not a threshold decoder."
   },
   "gate_zero_erasure": {
     "zero_erasure_bp_success": true,
+    "zero_erasure_bp_codeword_match": true,
     "pass": true,
     "iters": 0
   },
@@ -68,59 +83,75 @@
       2,
       3
     ],
-    "elapsed_sec": 0.17859393599792384,
+    "elapsed_sec": 0.5806868159997975,
     "points": [
       {
         "k_erase": 0,
         "n_trials": 500,
-        "ge_success": 1.0,
-        "bp_success": 1.0,
-        "bp_osd0_success": 1.0,
-        "ge_successes": 500,
-        "bp_successes": 500,
-        "bp_osd0_successes": 500
+        "ge_unique_recoverability": 1.0,
+        "bp_codeword_match": 1.0,
+        "bp_osd0_syndrome_valid": 1.0,
+        "bp_osd1_syndrome_valid": 1.0,
+        "bp_osd1_codeword_match": 1.0,
+        "ge_unique_recoverability_successes": 500,
+        "bp_codeword_match_successes": 500,
+        "bp_osd0_syndrome_valid_successes": 500,
+        "bp_osd1_syndrome_valid_successes": 500,
+        "bp_osd1_codeword_match_successes": 500
       },
       {
         "k_erase": 1,
         "n_trials": 500,
-        "ge_success": 1.0,
-        "bp_success": 1.0,
-        "bp_osd0_success": 1.0,
-        "ge_successes": 500,
-        "bp_successes": 500,
-        "bp_osd0_successes": 500
+        "ge_unique_recoverability": 1.0,
+        "bp_codeword_match": 1.0,
+        "bp_osd0_syndrome_valid": 1.0,
+        "bp_osd1_syndrome_valid": 1.0,
+        "bp_osd1_codeword_match": 1.0,
+        "ge_unique_recoverability_successes": 500,
+        "bp_codeword_match_successes": 500,
+        "bp_osd0_syndrome_valid_successes": 500,
+        "bp_osd1_syndrome_valid_successes": 500,
+        "bp_osd1_codeword_match_successes": 500
       },
       {
         "k_erase": 2,
         "n_trials": 500,
-        "ge_success": 1.0,
-        "bp_success": 1.0,
-        "bp_osd0_success": 1.0,
-        "ge_successes": 500,
-        "bp_successes": 500,
-        "bp_osd0_successes": 500
+        "ge_unique_recoverability": 1.0,
+        "bp_codeword_match": 1.0,
+        "bp_osd0_syndrome_valid": 1.0,
+        "bp_osd1_syndrome_valid": 1.0,
+        "bp_osd1_codeword_match": 1.0,
+        "ge_unique_recoverability_successes": 500,
+        "bp_codeword_match_successes": 500,
+        "bp_osd0_syndrome_valid_successes": 500,
+        "bp_osd1_syndrome_valid_successes": 500,
+        "bp_osd1_codeword_match_successes": 500
       },
       {
         "k_erase": 3,
         "n_trials": 500,
-        "ge_success": 0.82,
-        "bp_success": 1.0,
-        "bp_osd0_success": 1.0,
-        "ge_successes": 410,
-        "bp_successes": 500,
-        "bp_osd0_successes": 500
+        "ge_unique_recoverability": 0.82,
+        "bp_codeword_match": 1.0,
+        "bp_osd0_syndrome_valid": 1.0,
+        "bp_osd1_syndrome_valid": 1.0,
+        "bp_osd1_codeword_match": 1.0,
+        "ge_unique_recoverability_successes": 410,
+        "bp_codeword_match_successes": 500,
+        "bp_osd0_syndrome_valid_successes": 500,
+        "bp_osd1_syndrome_valid_successes": 500,
+        "bp_osd1_codeword_match_successes": 500
       }
     ]
   },
   "notes": [
-    "Matched: same erasure mask \u2192 GE uniqueness, BP, BP+OSD0.",
-    "All-zero codeword channel; success = unique recovery of the zero word.",
-    "Not HaPPY; not a threshold study; BP/OSD0 not claimed to dominate GE."
+    "Matched: same erasure mask \u2192 GE uniqueness, BP, OSD-0, OSD-1.",
+    "All-zero codeword channel.",
+    "Not HaPPY; not a threshold study; metrics not interchangeable."
   ],
   "prohibitions": [
-    "Not HaPPY.",
+    "Not maximum-likelihood.",
+    "Not HaPPY depth-3.",
     "No asymptotic threshold claims.",
-    "BP/OSD0 not claimed superior to GE.",
-    "OSD-0 is not maximum likelihood."
+    "OSD-1 is list completion, not a threshold decoder."
   ]
 }

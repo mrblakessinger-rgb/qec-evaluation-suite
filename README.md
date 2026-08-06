@@ -51,3 +51,17 @@ python -m qec_engine.repo_rollup
 ```
 
 Prefer frozen JSON under `public/data/` over re-running heavy sweeps when comparing claims. Full honesty language and non-claims: [`QEC_CLAIMS.md`](QEC_CLAIMS.md).
+
+## BP micro-lab (Phase E0/E1) — metric meanings
+
+Classical **Hamming [7,4]** min-sum BP micro-lab (`public/data/bp_micro_metrics.json`). **Not HaPPY.**
+
+| Field | Meaning |
+|---|---|
+| `ge_unique_recoverability` | Unique erasure recovery: `rank(H_E) = \|E\|` over GF(2) |
+| `bp_codeword_match` | BP hard decision equals the true all-zero codeword (and syndrome zero) |
+| `bp_osd0_syndrome_valid` | OSD-0 found a syndrome-valid completion |
+| `bp_osd1_syndrome_valid` | OSD-1 (order-1 free-bit search) found a syndrome-valid completion |
+| `bp_osd1_codeword_match` | OSD-1 best candidate equals the all-zero true word |
+
+These metrics are **not interchangeable**. GE is uniqueness; BP is channel codeword match; OSD is list completion (not ML, not a threshold decoder).
