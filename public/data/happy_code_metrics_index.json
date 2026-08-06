@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "framing": "Tensor-network model of bulk-boundary encoding with greedy recovery (HaPPY).",
   "default_depth": 1,
   "depths": {
@@ -8,14 +8,43 @@
       "network_depth": 1,
       "n": 10,
       "k": 6,
-      "gate_ok": true
+      "gate_ok": true,
+      "role": "default"
     },
     "2": {
       "path": "/workspace/public/data/happy_code_metrics_depth2.json",
       "network_depth": 2,
       "n": 20,
       "k": 16,
-      "gate_ok": true
+      "gate_ok": true,
+      "role": "optional"
+    }
+  },
+  "optional_ablations": {
+    "ge_depth1": {
+      "path": "/workspace/public/data/happy_ge_ablation_metrics.json",
+      "network_depth": 1,
+      "phase": "C"
+    },
+    "ge_depth2": {
+      "path": "/workspace/public/data/happy_ge_ablation_metrics_depth2.json",
+      "network_depth": 2,
+      "phase": "C2"
+    },
+    "ge_depth3": {
+      "path": "/workspace/public/data/happy_ge_ablation_metrics_depth3.json",
+      "network_depth": 3,
+      "n": 40,
+      "k": 36,
+      "n_faces": 36,
+      "phase": "D",
+      "role": "optional_capped_scale",
+      "default_depth_remains": 1
+    },
+    "ge_pattern_stress_depth1": {
+      "path": "/workspace/public/data/happy_ge_pattern_stress.json",
+      "network_depth": 1,
+      "phase": "C3"
     }
   }
 }

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "phase": "D",
+  "title": "Depth-3 HaPPY matched-sample greedy vs GE (capped scale)",
+  "framing": "Phase D optional depth-3 pure {5,4} outer-ring patch: matched greedy vs GF(2) GE under hard resource caps. Finite-size only. Not a hardware decoder; no asymptotic threshold claim; do not claim more qubits \u21d2 better code.",
+  "network_depth": 3,
+  "n": 40,
+  "k": 36,
+  "n_faces": 36,
+  "mean_face_count": 36.0,
+  "topology": {
+    "network": "pure_{5,4}_depth3_HaPPY",
+    "network_depth": 3,
+    "n_faces": 36,
+    "n_internal_edges": 70,
+    "total_spatial_leg_ends": 180,
+    "contracted_leg_ends": 140,
+    "n_physical_boundary": 40,
+    "k_bulk_logicals": 36,
+    "central_face": 0,
+    "computed_not_hardcoded": true,
+    "face_depth_hist": {
+      "0": 1,
+      "1": 5,
+      "2": 10,
+      "3": 20
+    },
+    "phase_d_caps": {
+      "max_faces": 60,
+      "max_n": 100
+    }
+  },
+  "gate_d0": {
+    "gate": "D0",
+    "p_erase": 0.0,
+    "pass": true,
+    "greedy_central": 1.0,
+    "greedy_full": 1.0,
+    "ge_central": 1.0,
+    "ge_full": 1.0,
+    "n": 40,
+    "k": 36,
+    "n_faces": 36
+  },
+  "monte_carlo": {
+    "matched_samples": true,
+    "p_erase_values_requested": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "p_erase_values": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "n_trials_per_point": 80,
+    "trial_cap": 200,
+    "seed": 42,
+    "elapsed_sec": 38.07448496000143,
+    "wall_cap_sec": 45.0,
+    "points": [
+      {
+        "p_erase": 0.0,
+        "n_trials": 80,
+        "mean_face_count": 36.0,
+        "greedy_central": 1.0,
+        "greedy_full": 1.0,
+        "ge_central": 1.0,
+        "ge_full": 1.0,
+        "ge_only_wins": 0.0,
+        "greedy_only_wins_central": 0.0,
+        "greedy_central_successes": 80,
+        "ge_central_successes": 80
+      },
+      {
+        "p_erase": 0.1,
+        "n_trials": 80,
+        "mean_face_count": 36.0,
+        "greedy_central": 1.0,
+        "greedy_full": 1.0,
+        "ge_central": 0.3,
+        "ge_full": 0.175,
+        "ge_only_wins": 0.0,
+        "greedy_only_wins_central": 0.7,
+        "greedy_central_successes": 80,
+        "ge_central_successes": 24
+      },
+      {
+        "p_erase": 0.2,
+        "n_trials": 80,
+        "mean_face_count": 36.0,
+        "greedy_central": 0.925,
+        "greedy_full": 0.925,
+        "ge_central": 0.025,
+        "ge_full": 0.0,
+        "ge_only_wins": 0.0,
+        "greedy_only_wins_central": 0.9,
+        "greedy_central_successes": 74,
+        "ge_central_successes": 2
+      },
+      {
+        "p_erase": 0.3,
+        "n_trials": 80,
+        "mean_face_count": 36.0,
+        "greedy_central": 0.55,
+        "greedy_full": 0.5375,
+        "ge_central": 0.0,
+        "ge_full": 0.0,
+        "ge_only_wins": 0.0,
+        "greedy_only_wins_central": 0.55,
+        "greedy_central_successes": 44,
+        "ge_central_successes": 0
+      },
+      {
+        "p_erase": 0.4,
+        "n_trials": 80,
+        "mean_face_count": 36.0,
+        "greedy_central": 0.1625,
+        "greedy_full": 0.1625,
+        "ge_central": 0.0,
+        "ge_full": 0.0,
+        "ge_only_wins": 0.0,
+        "greedy_only_wins_central": 0.1625,
+        "greedy_central_successes": 13,
+        "ge_central_successes": 0
+      },
+      {
+        "p_erase": 0.5,
+        "n_trials": 80,
+        "mean_face_count": 36.0,
+        "greedy_central": 0.0125,
+        "greedy_full": 0.0125,
+        "ge_central": 0.0,
+        "ge_full": 0.0,
+        "ge_only_wins": 0.0,
+        "greedy_only_wins_central": 0.0125,
+        "greedy_central_successes": 1,
+        "ge_central_successes": 0
+      }
+    ]
+  },
+  "caps": {
+    "max_faces": 60,
+    "max_n": 100,
+    "max_trials": 200,
+    "max_wall_sec": 45.0,
+    "projected": {
+      "projected_faces": 36,
+      "projected_n": 40,
+      "projected_edges": 70,
+      "max_faces": 60,
+      "max_n": 100,
+      "caps_hit": {
+        "faces": false,
+        "n": false
+      },
+      "ok": true
+    },
+    "caps_hit": {
+      "projected_faces": false,
+      "projected_n": false,
+      "trials_capped": false,
+      "wall_clock": false,
+      "memory_refuse": false,
+      "p_grid_truncated": false,
+      "trials_below_max": true
+    },
+    "any_cap_tripped": false
+  },
+  "degradation_vs_shallower": {
+    "p_erase": 0.3,
+    "depth3_greedy_central": 0.55,
+    "depth3_ge_central": 0.0,
+    "compare_depth1_greedy_central": 0.664,
+    "compare_depth2_greedy_central": 0.59,
+    "greedy_lower_than_depth1": true,
+    "greedy_lower_than_depth2": true,
+    "note": "Depth-3 rates reported as-is. Lower recovery than depth-1/2 is honest finite-size / model behavior \u2014 not tuned away. More qubits \u2260 better code."
+  },
+  "dominance": {
+    "greedy_only_wins_observed": true,
+    "note": "Do not force GE \u2265 greedy. Local \u22653-of-6 and linear GE are different rules."
+  },
+  "notes": [
+    "Optional Phase D scale \u2014 default UI depth remains 1.",
+    "Graph-computed n,k only; not hardcoded.",
+    "No asymptotic threshold; not a hardware decoder; more qubits \u2260 better code claim.",
+    "Trial budget 80 \u2264 200; wall \u2264 45.0s."
+  ],
+  "prohibitions": [
+    "No asymptotic threshold claims.",
+    "No GE-dominates-greedy claim.",
+    "Not a hardware decoder.",
+    "Do not claim more qubits imply a better code."
+  ]
+}

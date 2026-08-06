@@ -60,3 +60,21 @@ Table (from `public/data/happy_ge_pattern_stress.json`; trials=400, seed=42):
 **k=4 highlight:** Under greedy, clustered arcs recover far better than uniform (1.0 vs ~0.27). Under GE both modes are near floor (~0–0.02). Pattern gap is large for greedy and near-zero for GE — k=4 remains special for the combinatorial push, not for this linear GE model.
 
 **Non-claims:** no threshold; no GE-dominates-greedy; not a hardware decoder.
+
+## Phase D — Depth-3 capped scale (matched greedy vs GE)
+
+Optional pure {5,4} depth-3 outer-ring patch under hard caps (faces ≤ 60, n ≤ 100, trials ≤ 200, wall ≤ 45s). **Default depth remains 1.** Graph-computed n=40, k=36, faces=36.
+
+Table (from `public/data/happy_ge_ablation_metrics_depth3.json`; trials=80 ≤ 200, seed=42; full p-grid completed under wall):
+
+| p_erase | greedy central / full | GE central / full |
+|--------:|----------------------:|------------------:|
+| 0.0     | 1.0 / 1.0             | 1.0 / 1.0         |
+| 0.3     | 0.55 / 0.5375         | 0.0 / 0.0         |
+
+Gate D0 @ p=0: PASS. Wall-clock: not tripped for full grid at 80 trials (trials below hard max 200).
+
+**Honest degradation:** At p=0.3 greedy central (0.55) is **lower** than depth-1 (0.664) and depth-2 (0.59). GE is at floor. More qubits ≠ better code — reported, not tuned.
+
+**Non-claims:** no threshold; no GE≥greedy; not hardware; no “scale-up improves recovery” claim.
+
