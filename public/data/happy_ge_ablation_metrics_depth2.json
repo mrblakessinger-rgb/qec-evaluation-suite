@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "phase": "C2",
+  "title": "Depth-2 HaPPY matched-sample greedy vs GE erasure recovery",
+  "framing": "Matched erasure ablation: combinatorial greedy vs GF(2) Gaussian elimination (finite depth-2 HaPPY). Not a hardware decoder; no asymptotic threshold claim.",
+  "network_depth": 2,
+  "n": 20,
+  "k": 16,
+  "n_faces": 16,
+  "mean_face_count": 16.0,
+  "topology": {
+    "network": "pure_{5,4}_depth2_HaPPY",
+    "network_depth": 2,
+    "n_faces": 16,
+    "n_internal_edges": 30,
+    "total_spatial_leg_ends": 80,
+    "contracted_leg_ends": 60,
+    "n_physical_boundary": 20,
+    "k_bulk_logicals": 16,
+    "central_face": 0,
+    "computed_not_hardcoded": true,
+    "face_depth_hist": {
+      "0": 1,
+      "1": 5,
+      "2": 10
+    }
+  },
+  "boundary_leg_keys": [
+    "f6_s3",
+    "f6_s4",
+    "f7_s3",
+    "f7_s4",
+    "f8_s3",
+    "f8_s4",
+    "f9_s3",
+    "f9_s4",
+    "f10_s3",
+    "f10_s4",
+    "f11_s3",
+    "f11_s4",
+    "f12_s3",
+    "f12_s4",
+    "f13_s3",
+    "f13_s4",
+    "f14_s3",
+    "f14_s4",
+    "f15_s3",
+    "f15_s4"
+  ],
+  "decoders": {
+    "greedy": {
+      "name": "greedy_isometric_push",
+      "rule": "bootstrap + >=3 of 6 legs resolve (Phase 1/2b SSoT)"
+    },
+    "ge": {
+      "name": "gf2_gaussian_elimination",
+      "rule": "face params in GF(2)^3; legs linear forms; wire equalities; bulk recovered iff L \u2208 rowspan(H_eq \u222a boundary_obs)"
+    }
+  },
+  "linear_model": {
+    "n_params": 48,
+    "params_per_face": 3,
+    "H_eq_shape": [
+      30,
+      48
+    ],
+    "L_shape": [
+      16,
+      48
+    ],
+    "G_legs": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "method": "Isometry face parameters + GF(2) wire identification + boundary observation rowspan test for bulk logicals"
+  },
+  "gate_c2_0": {
+    "gate": "C2-0",
+    "p_erase": 0.0,
+    "pass": true,
+    "greedy_central": 1.0,
+    "greedy_full": 1.0,
+    "ge_central": 1.0,
+    "ge_full": 1.0,
+    "n": 20,
+    "k": 16,
+    "n_faces": 16,
+    "n_params": 48,
+    "H_rank_p0": 48
+  },
+  "monte_carlo": {
+    "matched_samples": true,
+    "p_erase_values": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "n_trials_per_point": 400,
+    "trial_cap": 400,
+    "seed": 42,
+    "elapsed_sec": 46.82174086300074,
+    "mean_face_count": 16.0,
+    "points": [
+      {
+        "p_erase": 0.0,
+        "n_trials": 400,
+        "mean_face_count": 16.0,
+        "greedy_central": 1.0,
+        "greedy_full": 1.0,
+        "ge_central": 1.0,
+        "ge_full": 1.0,
+        "ge_only_wins": 0.0,
+        "ge_only_wins_full": 0.0,
+        "greedy_only_wins_central": 0.0,
+        "greedy_only_wins_full": 0.0,
+        "greedy_central_successes": 400,
+        "greedy_full_successes": 400,
+        "ge_central_successes": 400,
+        "ge_full_successes": 400
+      },
+      {
+        "p_erase": 0.1,
+        "n_trials": 400,
+        "mean_face_count": 16.0,
+        "greedy_central": 0.9925,
+        "greedy_full": 0.9925,
+        "ge_central": 0.58,
+        "ge_full": 0.515,
+        "ge_only_wins": 0.0,
+        "ge_only_wins_full": 0.0,
+        "greedy_only_wins_central": 0.4125,
+        "greedy_only_wins_full": 0.4775,
+        "greedy_central_successes": 397,
+        "greedy_full_successes": 397,
+        "ge_central_successes": 232,
+        "ge_full_successes": 206
+      },
+      {
+        "p_erase": 0.2,
+        "n_trials": 400,
+        "mean_face_count": 16.0,
+        "greedy_central": 0.885,
+        "greedy_full": 0.8825,
+        "ge_central": 0.21,
+        "ge_full": 0.1475,
+        "ge_only_wins": 0.0,
+        "ge_only_wins_full": 0.0,
+        "greedy_only_wins_central": 0.675,
+        "greedy_only_wins_full": 0.735,
+        "greedy_central_successes": 354,
+        "greedy_full_successes": 353,
+        "ge_central_successes": 84,
+        "ge_full_successes": 59
+      },
+      {
+        "p_erase": 0.3,
+        "n_trials": 400,
+        "mean_face_count": 16.0,
+        "greedy_central": 0.59,
+        "greedy_full": 0.5875,
+        "ge_central": 0.0575,
+        "ge_full": 0.0325,
+        "ge_only_wins": 0.0025,
+        "ge_only_wins_full": 0.0,
+        "greedy_only_wins_central": 0.535,
+        "greedy_only_wins_full": 0.555,
+        "greedy_central_successes": 236,
+        "greedy_full_successes": 235,
+        "ge_central_successes": 23,
+        "ge_full_successes": 13
+      },
+      {
+        "p_erase": 0.4,
+        "n_trials": 400,
+        "mean_face_count": 16.0,
+        "greedy_central": 0.2675,
+        "greedy_full": 0.2625,
+        "ge_central": 0.0075,
+        "ge_full": 0.005,
+        "ge_only_wins": 0.0,
+        "ge_only_wins_full": 0.0,
+        "greedy_only_wins_central": 0.26,
+        "greedy_only_wins_full": 0.2575,
+        "greedy_central_successes": 107,
+        "greedy_full_successes": 105,
+        "ge_central_successes": 3,
+        "ge_full_successes": 2
+      },
+      {
+        "p_erase": 0.5,
+        "n_trials": 400,
+        "mean_face_count": 16.0,
+        "greedy_central": 0.085,
+        "greedy_full": 0.08,
+        "ge_central": 0.0,
+        "ge_full": 0.0,
+        "ge_only_wins": 0.0,
+        "ge_only_wins_full": 0.0,
+        "greedy_only_wins_central": 0.085,
+        "greedy_only_wins_full": 0.08,
+        "greedy_central_successes": 34,
+        "greedy_full_successes": 32,
+        "ge_central_successes": 0,
+        "ge_full_successes": 0
+      }
+    ]
+  },
+  "safety": {
+    "max_faces": 40,
+    "max_n": 80,
+    "max_depth2_trials": 400,
+    "max_mc_wall_sec": 30.0
+  },
+  "dominance": {
+    "ge_rates_dominate_or_tie_greedy": false,
+    "greedy_only_wins_observed": true,
+    "note": "If greedy_only_wins_* > 0: combinatorial \u22653 rule is not nested in this linear isometry model \u2014 honest exception (do not force GE\u2265greedy)."
+  },
+  "notes": [
+    "Each trial draws one erasure mask; both decoders evaluate that mask.",
+    "Rates are finite-size empirical success probabilities, not thresholds.",
+    "No asymptotic erasure threshold claims for pure-pentagon HaPPY.",
+    "Depth-2 only; erasure channel only (no Pauli noise).",
+    "n and k graph-computed constants for this layout (not per-p topology change).",
+    "mean_face_count = 16.0 (constant n_faces for fixed depth-2 graph)."
+  ],
+  "prohibitions": [
+    "No asymptotic erasure threshold claims.",
+    "Not a hardware decoder.",
+    "Do not claim AdS/CFT hardware simulation.",
+    "Do not assume GE \u2265 greedy."
+  ]
+}
