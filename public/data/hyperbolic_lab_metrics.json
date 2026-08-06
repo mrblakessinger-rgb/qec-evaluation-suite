@@ -1,0 +1,5059 @@
+{
+  "schema_version": 1,
+  "layer": "C_hyperbolic_lab",
+  "status": "experimental_geometry",
+  "label": "Layer C: Hyperbolic Pentagon Code (Peer-Reviewed Geometry)",
+  "ui_subtitle": "{5,4} hyperbolic tessellation \u2014 geometry & encoding counts, not a Stim circuit until homology gates pass",
+  "generated_at": "2026-08-04T15:51:17.759014+00:00",
+  "schlafli": {
+    "p": 5,
+    "q": 4,
+    "meaning": "pentagon faces; 4 faces per vertex"
+  },
+  "references": [
+    "Hyperbolic surface codes: Breuckmann & Terhal; Freedman\u2013Meyer\u2013Luo lineage",
+    "Schl\u00e4fli {5,4}: (p-2)(q-2)=6>4 \u21d2 hyperbolic",
+    "Closed counting: 2E=5F, 2E=4V \u21d2 \u03c7=\u2212E/10, rate k/n\u21921/10 (edge qubits)"
+  ],
+  "open_patch": {
+    "depth": 3,
+    "invariants": {
+      "topology": "open_disk_patch",
+      "n_vertices": 165,
+      "n_edges": 225,
+      "n_faces": 61,
+      "euler_characteristic_chi": 1,
+      "mean_degree": 2.7273,
+      "degree_min": 2,
+      "degree_max": 4,
+      "n_interior": 20,
+      "n_boundary": 145,
+      "combinatorial_curvature": {
+        "vertices": [
+          {
+            "vertex_id": 0,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 1,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 2,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 3,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 4,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 5,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 6,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 7,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 8,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 9,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 10,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 11,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 12,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 13,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 14,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 15,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 16,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 17,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 18,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 19,
+            "degree": 4,
+            "phi_combinatorial": -0.2,
+            "is_interior": true
+          },
+          {
+            "vertex_id": 20,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 21,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 22,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 23,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 24,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 25,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 26,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 27,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 28,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 29,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 30,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 31,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 32,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 33,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 34,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 35,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 36,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 37,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 38,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 39,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 40,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 41,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 42,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 43,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 44,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 45,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 46,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 47,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 48,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 49,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 50,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 51,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 52,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 53,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 54,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 55,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 56,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 57,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 58,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 59,
+            "degree": 4,
+            "phi_combinatorial": -0.4,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 60,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 61,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 62,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 63,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 64,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 65,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 66,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 67,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 68,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 69,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 70,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 71,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 72,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 73,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 74,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 75,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 76,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 77,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 78,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 79,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 80,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 81,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 82,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 83,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 84,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 85,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 86,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 87,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 88,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 89,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 90,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 91,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 92,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 93,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 94,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 95,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 96,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 97,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 98,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 99,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 100,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 101,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 102,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 103,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 104,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 105,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 106,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 107,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 108,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 109,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 110,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 111,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 112,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 113,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 114,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 115,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 116,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 117,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 118,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 119,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 120,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 121,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 122,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 123,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 124,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 125,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 126,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 127,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 128,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 129,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 130,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 131,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 132,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 133,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 134,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 135,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 136,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 137,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 138,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 139,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 140,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 141,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 142,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 143,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 144,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 145,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 146,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 147,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 148,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 149,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 150,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 151,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 152,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 153,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 154,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 155,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 156,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 157,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 158,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 159,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 160,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 161,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 162,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 163,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          },
+          {
+            "vertex_id": 164,
+            "degree": 2,
+            "phi_combinatorial": 0.2,
+            "is_interior": false
+          }
+        ],
+        "mean_phi_interior": -0.2,
+        "target_regular_phi": -0.2,
+        "notes": [
+          "\u03c6(v)=1\u2212deg/2+\u03a31/|f|; regular {5,4} interior target \u22120.2 < 0."
+        ]
+      },
+      "polyhedral_curvature": {
+        "vertices": [
+          {
+            "vertex_id": 0,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 1,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 2,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 3,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 4,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 5,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 6,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 7,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 8,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 9,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 10,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 11,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 12,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 13,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 14,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 15,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 16,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 17,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 18,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 19,
+            "incident_faces": 4,
+            "K_polyhedral": -1.256637,
+            "is_interior": true,
+            "class": "hyperbolic"
+          },
+          {
+            "vertex_id": 20,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 21,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 22,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 23,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 24,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 25,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 26,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 27,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 28,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 29,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 30,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 31,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 32,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 33,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 34,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 35,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 36,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 37,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 38,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 39,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 40,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 41,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 42,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 43,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 44,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 45,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 46,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 47,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 48,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 49,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 50,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 51,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 52,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 53,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 54,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 55,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 56,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 57,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 58,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 59,
+            "incident_faces": 3,
+            "K_polyhedral": 0.628319,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 60,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 61,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 62,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 63,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 64,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 65,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 66,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 67,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 68,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 69,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 70,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 71,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 72,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 73,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 74,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 75,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 76,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 77,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 78,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 79,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 80,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 81,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 82,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 83,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 84,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 85,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 86,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 87,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 88,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 89,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 90,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 91,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 92,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 93,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 94,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 95,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 96,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 97,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 98,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 99,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 100,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 101,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 102,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 103,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 104,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 105,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 106,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 107,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 108,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 109,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 110,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 111,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 112,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 113,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 114,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 115,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 116,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 117,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 118,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 119,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 120,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 121,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 122,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 123,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 124,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 125,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 126,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 127,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 128,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 129,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 130,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 131,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 132,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 133,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 134,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 135,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 136,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 137,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 138,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 139,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 140,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 141,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 142,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 143,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 144,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 145,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 146,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 147,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 148,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 149,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 150,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 151,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 152,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 153,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 154,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 155,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 156,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 157,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 158,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 159,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 160,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 161,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 162,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 163,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          },
+          {
+            "vertex_id": 164,
+            "incident_faces": 1,
+            "K_polyhedral": 4.39823,
+            "is_interior": false,
+            "class": "spherical"
+          }
+        ],
+        "mean_K_interior": -1.256637,
+        "ideal_interior_K": -1.256637,
+        "notes": [
+          "K(v)=2\u03c0\u2212\u03a3\u03b8 with flat regular pentagon angles 3\u03c0/5.",
+          "Ideal 4-valent interior: K=2\u03c0\u221212\u03c0/5=\u22122\u03c0/5 < 0 (hyperbolic type).",
+          "Boundary vertices incomplete \u2192 do not interpret as bulk curvature."
+        ]
+      },
+      "notes": [
+        "Open truncated patch typically has \u03c7 = 1 (disk). \u03c7 < 0 needs closed surface.",
+        "See closed_surface family for peer-reviewed hyperbolic rate scaling."
+      ]
+    },
+    "poincare_disk": {
+      "vertices": [
+        {
+          "id": 0,
+          "x": 0.3979754267847908,
+          "y": 0.0,
+          "r": 0.3979754267847908
+        },
+        {
+          "id": 1,
+          "x": 0.12298117022012302,
+          "y": 0.3784971229690201,
+          "r": 0.3979754267847908
+        },
+        {
+          "id": 2,
+          "x": -0.32196888361251835,
+          "y": 0.233924086638903,
+          "r": 0.3979754267847908
+        },
+        {
+          "id": 3,
+          "x": -0.32196888361251846,
+          "y": -0.2339240866389029,
+          "r": 0.39797542678479086
+        },
+        {
+          "id": 4,
+          "x": 0.12298117022012292,
+          "y": -0.3784971229690201,
+          "r": 0.3979754267847908
+        },
+        {
+          "id": 5,
+          "x": 0.4195672928947847,
+          "y": 0.5774848363614153,
+          "r": 0.7138105137180516
+        },
+        {
+          "id": 6,
+          "x": 0.6318995134236938,
+          "y": 0.45910186992820806,
+          "r": 0.7810707535407264
+        },
+        {
+          "id": 7,
+          "x": 0.6788741404715442,
+          "y": 0.22057957950238974,
+          "r": 0.7138105137180517
+        },
+        {
+          "id": 8,
+          "x": -1.2034417896593145e-17,
+          "y": 0.7138105137180518,
+          "r": 0.7138105137180518
+        },
+        {
+          "id": 9,
+          "x": -0.41956729289478484,
+          "y": 0.5774848363614155,
+          "r": 0.7138105137180517
+        },
+        {
+          "id": 10,
+          "x": -0.2413641366533306,
+          "y": 0.7428424298424736,
+          "r": 0.7810707535407263
+        },
+        {
+          "id": 11,
+          "x": -0.7810707535407263,
+          "y": 2.46853684426552e-16,
+          "r": 0.7810707535407263
+        },
+        {
+          "id": 12,
+          "x": -0.6788741404715442,
+          "y": 0.22057957950238963,
+          "r": 0.7138105137180517
+        },
+        {
+          "id": 13,
+          "x": -0.6788741404715444,
+          "y": -0.22057957950238932,
+          "r": 0.7138105137180518
+        },
+        {
+          "id": 14,
+          "x": -1.3736093330855522e-16,
+          "y": -0.7138105137180519,
+          "r": 0.7138105137180519
+        },
+        {
+          "id": 15,
+          "x": -0.24136413665333067,
+          "y": -0.7428424298424735,
+          "r": 0.7810707535407262
+        },
+        {
+          "id": 16,
+          "x": -0.4195672928947849,
+          "y": -0.5774848363614155,
+          "r": 0.7138105137180518
+        },
+        {
+          "id": 17,
+          "x": 0.6788741404715444,
+          "y": -0.22057957950238966,
+          "r": 0.7138105137180519
+        },
+        {
+          "id": 18,
+          "x": 0.6318995134236937,
+          "y": -0.45910186992820795,
+          "r": 0.7810707535407263
+        },
+        {
+          "id": 19,
+          "x": 0.4195672928947849,
+          "y": -0.5774848363614156,
+          "r": 0.7138105137180519
+        },
+        {
+          "id": 20,
+          "x": 0.33604872050793927,
+          "y": 0.7708856388409969,
+          "r": 0.8409479239086776
+        },
+        {
+          "id": 21,
+          "x": 0.18124608388591992,
+          "y": 0.8211840645082763,
+          "r": 0.8409479239086775
+        },
+        {
+          "id": 22,
+          "x": 0.638171726973471,
+          "y": 0.6710134634895026,
+          "r": 0.9260249571650219
+        },
+        {
+          "id": 23,
+          "x": 0.5472296773476066,
+          "y": 0.7013140300516748,
+          "r": 0.8895513973443508
+        },
+        {
+          "id": 24,
+          "x": 0.6841412981371975,
+          "y": 0.5955809150728232,
+          "r": 0.9070644642007707
+        },
+        {
+          "id": 25,
+          "x": 0.8360925483765903,
+          "y": 0.30372839687198605,
+          "r": 0.8895513973443512
+        },
+        {
+          "id": 26,
+          "x": 0.835377635937883,
+          "y": 0.39958281578080196,
+          "r": 0.9260249571650218
+        },
+        {
+          "id": 27,
+          "x": 0.7778423979391704,
+          "y": 0.4666124153771227,
+          "r": 0.9070644642007707
+        },
+        {
+          "id": 28,
+          "x": 0.8370005757129927,
+          "y": -0.08138456231026786,
+          "r": 0.8409479239086777
+        },
+        {
+          "id": 29,
+          "x": 0.8370005757129928,
+          "y": 0.08138456231026892,
+          "r": 0.8409479239086779
+        },
+        {
+          "id": 30,
+          "x": -0.7249843355436794,
+          "y": 0.4261351005756328,
+          "r": 0.8409479239086776
+        },
+        {
+          "id": 31,
+          "x": -0.6293110445631722,
+          "y": 0.5578180885531808,
+          "r": 0.8409479239086777
+        },
+        {
+          "id": 32,
+          "x": -0.355019822582907,
+          "y": 0.8347016639428918,
+          "r": 0.9070644642007706
+        },
+        {
+          "id": 33,
+          "x": -0.44096581800905965,
+          "y": 0.8142919431261011,
+          "r": 0.9260249571650219
+        },
+        {
+          "id": 34,
+          "x": -0.49788600812313044,
+          "y": 0.7371643042310864,
+          "r": 0.8895513973443511
+        },
+        {
+          "id": 35,
+          "x": -0.030496064710358737,
+          "y": 0.8890285026670794,
+          "r": 0.8895513973443512
+        },
+        {
+          "id": 36,
+          "x": -0.12187995452232402,
+          "y": 0.9179692249624258,
+          "r": 0.9260249571650219
+        },
+        {
+          "id": 37,
+          "x": -0.2034082583200694,
+          "y": 0.8839632473485688,
+          "r": 0.9070644642007706
+        },
+        {
+          "id": 38,
+          "x": -0.8549401528907079,
+          "y": 0.2457214347436957,
+          "r": 0.889551397344351
+        },
+        {
+          "id": 39,
+          "x": -0.9107035903799705,
+          "y": 0.16775336587237585,
+          "r": 0.9260249571650218
+        },
+        {
+          "id": 40,
+          "x": -0.9035556151733917,
+          "y": 0.07970691629002344,
+          "r": 0.9070644642007706
+        },
+        {
+          "id": 41,
+          "x": -0.7249843355436797,
+          "y": -0.4261351005756323,
+          "r": 0.8409479239086776
+        },
+        {
+          "id": 42,
+          "x": -0.6293110445631727,
+          "y": -0.5578180885531802,
+          "r": 0.8409479239086776
+        },
+        {
+          "id": 43,
+          "x": -0.9035556151733916,
+          "y": -0.07970691629002277,
+          "r": 0.9070644642007705
+        },
+        {
+          "id": 44,
+          "x": -0.9107035903799707,
+          "y": -0.16775336587237533,
+          "r": 0.9260249571650219
+        },
+        {
+          "id": 45,
+          "x": -0.8549401528907081,
+          "y": -0.2457214347436951,
+          "r": 0.889551397344351
+        },
+        {
+          "id": 46,
+          "x": -0.2034082583200697,
+          "y": -0.8839632473485687,
+          "r": 0.9070644642007706
+        },
+        {
+          "id": 47,
+          "x": -0.12187995452232434,
+          "y": -0.9179692249624258,
+          "r": 0.9260249571650219
+        },
+        {
+          "id": 48,
+          "x": -0.030496064710359216,
+          "y": -0.8890285026670792,
+          "r": 0.889551397344351
+        },
+        {
+          "id": 49,
+          "x": -0.355019822582907,
+          "y": -0.8347016639428917,
+          "r": 0.9070644642007705
+        },
+        {
+          "id": 50,
+          "x": -0.49788600812313055,
+          "y": -0.7371643042310861,
+          "r": 0.889551397344351
+        },
+        {
+          "id": 51,
+          "x": -0.44096581800905976,
+          "y": -0.8142919431261011,
+          "r": 0.9260249571650219
+        },
+        {
+          "id": 52,
+          "x": 0.18124608388591976,
+          "y": -0.8211840645082763,
+          "r": 0.8409479239086775
+        },
+        {
+          "id": 53,
+          "x": 0.33604872050793894,
+          "y": -0.7708856388409969,
+          "r": 0.8409479239086775
+        },
+        {
+          "id": 54,
+          "x": 0.8360925483765901,
+          "y": -0.3037283968719865,
+          "r": 0.8895513973443511
+        },
+        {
+          "id": 55,
+          "x": 0.7778423979391701,
+          "y": -0.46661241537712295,
+          "r": 0.9070644642007706
+        },
+        {
+          "id": 56,
+          "x": 0.835377635937883,
+          "y": -0.3995828157808023,
+          "r": 0.9260249571650219
+        },
+        {
+          "id": 57,
+          "x": 0.6381717269734712,
+          "y": -0.6710134634895022,
+          "r": 0.9260249571650216
+        },
+        {
+          "id": 58,
+          "x": 0.6841412981371978,
+          "y": -0.5955809150728228,
+          "r": 0.9070644642007707
+        },
+        {
+          "id": 59,
+          "x": 0.5472296773476072,
+          "y": -0.7013140300516747,
+          "r": 0.8895513973443511
+        },
+        {
+          "id": 60,
+          "x": 0.5090962690784894,
+          "y": 0.7834186030901047,
+          "r": 0.9343038685873503
+        },
+        {
+          "id": 61,
+          "x": 0.44096581800905954,
+          "y": 0.8142919431261009,
+          "r": 0.9260249571650216
+        },
+        {
+          "id": 62,
+          "x": 0.2386072708208396,
+          "y": 0.9077159989982484,
+          "r": 0.9385530163639972
+        },
+        {
+          "id": 63,
+          "x": 0.29524250655126566,
+          "y": 0.9086630018871876,
+          "r": 0.9554248210473231
+        },
+        {
+          "id": 64,
+          "x": 0.3405047404056146,
+          "y": 0.8746075041338612,
+          "r": 0.9385530163639969
+        },
+        {
+          "id": 65,
+          "x": 0.04861436781055532,
+          "y": 0.933038242570833,
+          "r": 0.9343038685873503
+        },
+        {
+          "id": 66,
+          "x": 0.12187995452232425,
+          "y": 0.9179692249624256,
+          "r": 0.9260249571650216
+        },
+        {
+          "id": 67,
+          "x": 0.593808084182124,
+          "y": 0.7546955744479499,
+          "r": 0.9602986259135049
+        },
+        {
+          "id": 68,
+          "x": 0.62733903276079,
+          "y": 0.7460463362223935,
+          "r": 0.9747509414286811
+        },
+        {
+          "id": 69,
+          "x": 0.6463795803088821,
+          "y": 0.722088916404554,
+          "r": 0.9691330997518295
+        },
+        {
+          "id": 70,
+          "x": 0.7543223046517153,
+          "y": 0.5803913346876709,
+          "r": 0.9517648032342924
+        },
+        {
+          "id": 71,
+          "x": 0.7850833722294066,
+          "y": 0.5380523574193449,
+          "r": 0.9517648032342925
+        },
+        {
+          "id": 72,
+          "x": 0.6861497076721584,
+          "y": 0.6865898611018181,
+          "r": 0.9706735077802434
+        },
+        {
+          "id": 73,
+          "x": 0.710092902405171,
+          "y": 0.671483956635876,
+          "r": 0.9773037573168184
+        },
+        {
+          "id": 74,
+          "x": 0.7210739105793638,
+          "y": 0.6432125192641895,
+          "r": 0.9662659724198104
+        },
+        {
+          "id": 75,
+          "x": 0.8864896444234479,
+          "y": 0.3916057652340916,
+          "r": 0.9691330997518295
+        },
+        {
+          "id": 76,
+          "x": 0.9033906518802579,
+          "y": 0.3660938785495633,
+          "r": 0.9747509414286809
+        },
+        {
+          "id": 77,
+          "x": 0.9012549333073426,
+          "y": 0.3315312898061713,
+          "r": 0.9602986259135051
+        },
+        {
+          "id": 78,
+          "x": 0.8650176817791677,
+          "y": 0.4403992153896248,
+          "r": 0.9706735077802435
+        },
+        {
+          "id": 79,
+          "x": 0.8345555503782539,
+          "y": 0.4870184419395752,
+          "r": 0.9662659724198104
+        },
+        {
+          "id": 80,
+          "x": 0.8580499669744309,
+          "y": 0.4678385279567608,
+          "r": 0.9773037573168185
+        },
+        {
+          "id": 81,
+          "x": 0.9023947663738252,
+          "y": 0.24208966206432364,
+          "r": 0.9343038685873505
+        },
+        {
+          "id": 82,
+          "x": 0.9107035903799705,
+          "y": 0.16775336587237516,
+          "r": 0.9260249571650216
+        },
+        {
+          "id": 83,
+          "x": 0.9107035903799708,
+          "y": -0.1677533658723749,
+          "r": 0.9260249571650219
+        },
+        {
+          "id": 84,
+          "x": 0.9023947663738253,
+          "y": -0.24208966206432325,
+          "r": 0.9343038685873505
+        },
+        {
+          "id": 85,
+          "x": 0.9554248210473232,
+          "y": 3.0380125709174614e-16,
+          "r": 0.9554248210473232
+        },
+        {
+          "id": 86,
+          "x": 0.9370229174577143,
+          "y": -0.05357067000692903,
+          "r": 0.9385530163639972
+        },
+        {
+          "id": 87,
+          "x": 0.9370229174577143,
+          "y": 0.053570670006929756,
+          "r": 0.9385530163639972
+        },
+        {
+          "id": 88,
+          "x": -0.8723494347253129,
+          "y": 0.3345596846479201,
+          "r": 0.9343038685873503
+        },
+        {
+          "id": 89,
+          "x": -0.8353776359378828,
+          "y": 0.39958281578080224,
+          "r": 0.9260249571650218
+        },
+        {
+          "id": 90,
+          "x": -0.6381717269734709,
+          "y": 0.6710134634895024,
+          "r": 0.9260249571650216
+        },
+        {
+          "id": 91,
+          "x": -0.5877559685375562,
+          "y": 0.7262689861929724,
+          "r": 0.9343038685873503
+        },
+        {
+          "id": 92,
+          "x": -0.789555514127584,
+          "y": 0.5074286695060535,
+          "r": 0.9385530163639969
+        },
+        {
+          "id": 93,
+          "x": -0.7729549170749274,
+          "y": 0.561584619485792,
+          "r": 0.9554248210473232
+        },
+        {
+          "id": 94,
+          "x": -0.7265794145565844,
+          "y": 0.5941078343773699,
+          "r": 0.938553016363997
+        },
+        {
+          "id": 95,
+          "x": -0.4409538410669689,
+          "y": 0.864735085881618,
+          "r": 0.9706735077802437
+        },
+        {
+          "id": 96,
+          "x": -0.41918841811797286,
+          "y": 0.8828384360579924,
+          "r": 0.9773037573168183
+        },
+        {
+          "id": 97,
+          "x": -0.3889073652394044,
+          "y": 0.8845456408342908,
+          "r": 0.9662659724198103
+        },
+        {
+          "id": 98,
+          "x": -0.48700509415866633,
+          "y": 0.8378812584716872,
+          "r": 0.9691330997518296
+        },
+        {
+          "id": 99,
+          "x": -0.5342613544883306,
+          "y": 0.7979588059741307,
+          "r": 0.9602986259135051
+        },
+        {
+          "id": 100,
+          "x": -0.5156738071646058,
+          "y": 0.8271758715173338,
+          "r": 0.9747509414286809
+        },
+        {
+          "id": 101,
+          "x": -0.31888654948249406,
+          "y": 0.8967539290322403,
+          "r": 0.9517648032342925
+        },
+        {
+          "id": 102,
+          "x": -0.26911409661155733,
+          "y": 0.9129259792998318,
+          "r": 0.9517648032342925
+        },
+        {
+          "id": 103,
+          "x": -0.036801902869667495,
+          "y": 0.9595931798822549,
+          "r": 0.9602986259135051
+        },
+        {
+          "id": 104,
+          "x": -0.09849884938038314,
+          "y": 0.964114589509634,
+          "r": 0.9691330997518295
+        },
+        {
+          "id": 105,
+          "x": -0.06901290477986705,
+          "y": 0.9723047962392991,
+          "r": 0.974750941428681
+        },
+        {
+          "id": 106,
+          "x": -0.17978885876924836,
+          "y": 0.9606240681598717,
+          "r": 0.9773037573168183
+        },
+        {
+          "id": 107,
+          "x": -0.1515393794629926,
+          "y": 0.9587715448313919,
+          "r": 0.9706735077802436
+        },
+        {
+          "id": 108,
+          "x": -0.20529021494572797,
+          "y": 0.9442064695308641,
+          "r": 0.9662659724198104
+        },
+        {
+          "id": 109,
+          "x": -0.9460429726965757,
+          "y": 0.23482353295086483,
+          "r": 0.9747509414286809
+        },
+        {
+          "id": 110,
+          "x": -0.9239997601314692,
+          "y": 0.26152991073365456,
+          "r": 0.9602986259135051
+        },
+        {
+          "id": 111,
+          "x": -0.9473652811932813,
+          "y": 0.20424982013251555,
+          "r": 0.9691330997518297
+        },
+        {
+          "id": 112,
+          "x": -0.9614318807724852,
+          "y": 0.09653324862804093,
+          "r": 0.9662659724198102
+        },
+        {
+          "id": 113,
+          "x": -0.9691655924923808,
+          "y": 0.12585979657723598,
+          "r": 0.9773037573168184
+        },
+        {
+          "id": 114,
+          "x": -0.9586741689213646,
+          "y": 0.15215418676241924,
+          "r": 0.9706735077802434
+        },
+        {
+          "id": 115,
+          "x": -0.9514050307870718,
+          "y": -0.026166927000734214,
+          "r": 0.9517648032342921
+        },
+        {
+          "id": 116,
+          "x": -0.9514050307870721,
+          "y": 0.026166927000735276,
+          "r": 0.9517648032342924
+        },
+        {
+          "id": 117,
+          "x": -0.726579414556585,
+          "y": -0.5941078343773694,
+          "r": 0.9385530163639972
+        },
+        {
+          "id": 118,
+          "x": -0.7729549170749277,
+          "y": -0.5615846194857914,
+          "r": 0.9554248210473232
+        },
+        {
+          "id": 119,
+          "x": -0.7895555141275844,
+          "y": -0.507428669506053,
+          "r": 0.938553016363997
+        },
+        {
+          "id": 120,
+          "x": -0.6381717269734717,
+          "y": -0.6710134634895016,
+          "r": 0.9260249571650215
+        },
+        {
+          "id": 121,
+          "x": -0.5877559685375571,
+          "y": -0.7262689861929718,
+          "r": 0.9343038685873504
+        },
+        {
+          "id": 122,
+          "x": -0.8353776359378831,
+          "y": -0.3995828157808016,
+          "r": 0.9260249571650218
+        },
+        {
+          "id": 123,
+          "x": -0.8723494347253131,
+          "y": -0.33455968464791946,
+          "r": 0.9343038685873503
+        },
+        {
+          "id": 124,
+          "x": -0.9614318807724854,
+          "y": -0.09653324862804008,
+          "r": 0.9662659724198103
+        },
+        {
+          "id": 125,
+          "x": -0.958674168921365,
+          "y": -0.1521541867624184,
+          "r": 0.9706735077802437
+        },
+        {
+          "id": 126,
+          "x": -0.9691655924923807,
+          "y": -0.12585979657723506,
+          "r": 0.9773037573168182
+        },
+        {
+          "id": 127,
+          "x": -0.9460429726965757,
+          "y": -0.23482353295086433,
+          "r": 0.9747509414286808
+        },
+        {
+          "id": 128,
+          "x": -0.9473652811932813,
+          "y": -0.20424982013251505,
+          "r": 0.9691330997518296
+        },
+        {
+          "id": 129,
+          "x": -0.9239997601314694,
+          "y": -0.26152991073365406,
+          "r": 0.9602986259135051
+        },
+        {
+          "id": 130,
+          "x": -0.2691140966115572,
+          "y": -0.9129259792998317,
+          "r": 0.9517648032342924
+        },
+        {
+          "id": 131,
+          "x": -0.3188865494824939,
+          "y": -0.8967539290322402,
+          "r": 0.9517648032342922
+        },
+        {
+          "id": 132,
+          "x": -0.17978885876924872,
+          "y": -0.9606240681598716,
+          "r": 0.9773037573168183
+        },
+        {
+          "id": 133,
+          "x": -0.20529021494572838,
+          "y": -0.9442064695308637,
+          "r": 0.9662659724198102
+        },
+        {
+          "id": 134,
+          "x": -0.15153937946299295,
+          "y": -0.9587715448313919,
+          "r": 0.9706735077802436
+        },
+        {
+          "id": 135,
+          "x": -0.036801902869667516,
+          "y": -0.9595931798822549,
+          "r": 0.9602986259135051
+        },
+        {
+          "id": 136,
+          "x": -0.06901290477986707,
+          "y": -0.9723047962392988,
+          "r": 0.9747509414286807
+        },
+        {
+          "id": 137,
+          "x": -0.09849884938038321,
+          "y": -0.9641145895096339,
+          "r": 0.9691330997518294
+        },
+        {
+          "id": 138,
+          "x": 0.12187995452232314,
+          "y": -0.9179692249624261,
+          "r": 0.926024957165022
+        },
+        {
+          "id": 139,
+          "x": 0.04861436781055447,
+          "y": -0.9330382425708336,
+          "r": 0.9343038685873507
+        },
+        {
+          "id": 140,
+          "x": -0.4870050941586665,
+          "y": -0.8378812584716872,
+          "r": 0.9691330997518297
+        },
+        {
+          "id": 141,
+          "x": -0.5156738071646059,
+          "y": -0.8271758715173337,
+          "r": 0.9747509414286809
+        },
+        {
+          "id": 142,
+          "x": -0.5342613544883308,
+          "y": -0.7979588059741305,
+          "r": 0.960298625913505
+        },
+        {
+          "id": 143,
+          "x": -0.3889073652394043,
+          "y": -0.8845456408342905,
+          "r": 0.96626597241981
+        },
+        {
+          "id": 144,
+          "x": -0.41918841811797275,
+          "y": -0.8828384360579924,
+          "r": 0.9773037573168182
+        },
+        {
+          "id": 145,
+          "x": -0.44095384106696894,
+          "y": -0.8647350858816177,
+          "r": 0.9706735077802435
+        },
+        {
+          "id": 146,
+          "x": 0.2386072708208394,
+          "y": -0.9077159989982483,
+          "r": 0.938553016363997
+        },
+        {
+          "id": 147,
+          "x": 0.3405047404056147,
+          "y": -0.8746075041338613,
+          "r": 0.938553016363997
+        },
+        {
+          "id": 148,
+          "x": 0.29524250655126555,
+          "y": -0.9086630018871876,
+          "r": 0.9554248210473231
+        },
+        {
+          "id": 149,
+          "x": 0.5090962690784887,
+          "y": -0.7834186030901052,
+          "r": 0.9343038685873504
+        },
+        {
+          "id": 150,
+          "x": 0.44096581800905915,
+          "y": -0.8142919431261013,
+          "r": 0.9260249571650219
+        },
+        {
+          "id": 151,
+          "x": 0.7543223046517159,
+          "y": -0.5803913346876703,
+          "r": 0.9517648032342925
+        },
+        {
+          "id": 152,
+          "x": 0.7850833722294069,
+          "y": -0.5380523574193442,
+          "r": 0.9517648032342924
+        },
+        {
+          "id": 153,
+          "x": 0.8650176817791675,
+          "y": -0.44039921538962534,
+          "r": 0.9706735077802436
+        },
+        {
+          "id": 154,
+          "x": 0.8580499669744305,
+          "y": -0.46783852795676123,
+          "r": 0.9773037573168183
+        },
+        {
+          "id": 155,
+          "x": 0.8345555503782535,
+          "y": -0.4870184419395756,
+          "r": 0.9662659724198102
+        },
+        {
+          "id": 156,
+          "x": 0.9012549333073424,
+          "y": -0.3315312898061713,
+          "r": 0.960298625913505
+        },
+        {
+          "id": 157,
+          "x": 0.9033906518802579,
+          "y": -0.3660938785495635,
+          "r": 0.974750941428681
+        },
+        {
+          "id": 158,
+          "x": 0.8864896444234481,
+          "y": -0.3916057652340918,
+          "r": 0.9691330997518298
+        },
+        {
+          "id": 159,
+          "x": 0.7210739105793639,
+          "y": -0.6432125192641893,
+          "r": 0.9662659724198103
+        },
+        {
+          "id": 160,
+          "x": 0.7100929024051711,
+          "y": -0.6714839566358757,
+          "r": 0.9773037573168183
+        },
+        {
+          "id": 161,
+          "x": 0.6861497076721587,
+          "y": -0.6865898611018181,
+          "r": 0.9706735077802436
+        },
+        {
+          "id": 162,
+          "x": 0.6463795803088828,
+          "y": -0.7220889164045535,
+          "r": 0.9691330997518296
+        },
+        {
+          "id": 163,
+          "x": 0.6273390327607906,
+          "y": -0.7460463362223928,
+          "r": 0.974750941428681
+        },
+        {
+          "id": 164,
+          "x": 0.5938080841821249,
+          "y": -0.7546955744479493,
+          "r": 0.960298625913505
+        }
+      ],
+      "edges": [
+        {
+          "u": 0,
+          "v": 1
+        },
+        {
+          "u": 0,
+          "v": 4
+        },
+        {
+          "u": 0,
+          "v": 7
+        },
+        {
+          "u": 0,
+          "v": 17
+        },
+        {
+          "u": 1,
+          "v": 2
+        },
+        {
+          "u": 1,
+          "v": 5
+        },
+        {
+          "u": 1,
+          "v": 8
+        },
+        {
+          "u": 2,
+          "v": 3
+        },
+        {
+          "u": 2,
+          "v": 9
+        },
+        {
+          "u": 2,
+          "v": 12
+        },
+        {
+          "u": 3,
+          "v": 4
+        },
+        {
+          "u": 3,
+          "v": 13
+        },
+        {
+          "u": 3,
+          "v": 16
+        },
+        {
+          "u": 4,
+          "v": 14
+        },
+        {
+          "u": 4,
+          "v": 19
+        },
+        {
+          "u": 5,
+          "v": 6
+        },
+        {
+          "u": 5,
+          "v": 20
+        },
+        {
+          "u": 5,
+          "v": 23
+        },
+        {
+          "u": 6,
+          "v": 7
+        },
+        {
+          "u": 6,
+          "v": 24
+        },
+        {
+          "u": 6,
+          "v": 27
+        },
+        {
+          "u": 7,
+          "v": 25
+        },
+        {
+          "u": 7,
+          "v": 29
+        },
+        {
+          "u": 8,
+          "v": 10
+        },
+        {
+          "u": 8,
+          "v": 21
+        },
+        {
+          "u": 8,
+          "v": 35
+        },
+        {
+          "u": 9,
+          "v": 10
+        },
+        {
+          "u": 9,
+          "v": 31
+        },
+        {
+          "u": 9,
+          "v": 34
+        },
+        {
+          "u": 10,
+          "v": 32
+        },
+        {
+          "u": 10,
+          "v": 37
+        },
+        {
+          "u": 11,
+          "v": 12
+        },
+        {
+          "u": 11,
+          "v": 13
+        },
+        {
+          "u": 11,
+          "v": 40
+        },
+        {
+          "u": 11,
+          "v": 43
+        },
+        {
+          "u": 12,
+          "v": 30
+        },
+        {
+          "u": 12,
+          "v": 38
+        },
+        {
+          "u": 13,
+          "v": 41
+        },
+        {
+          "u": 13,
+          "v": 45
+        },
+        {
+          "u": 14,
+          "v": 15
+        },
+        {
+          "u": 14,
+          "v": 48
+        },
+        {
+          "u": 14,
+          "v": 52
+        },
+        {
+          "u": 15,
+          "v": 16
+        },
+        {
+          "u": 15,
+          "v": 46
+        },
+        {
+          "u": 15,
+          "v": 49
+        },
+        {
+          "u": 16,
+          "v": 42
+        },
+        {
+          "u": 16,
+          "v": 50
+        },
+        {
+          "u": 17,
+          "v": 18
+        },
+        {
+          "u": 17,
+          "v": 28
+        },
+        {
+          "u": 17,
+          "v": 54
+        },
+        {
+          "u": 18,
+          "v": 19
+        },
+        {
+          "u": 18,
+          "v": 55
+        },
+        {
+          "u": 18,
+          "v": 58
+        },
+        {
+          "u": 19,
+          "v": 53
+        },
+        {
+          "u": 19,
+          "v": 59
+        },
+        {
+          "u": 20,
+          "v": 21
+        },
+        {
+          "u": 20,
+          "v": 61
+        },
+        {
+          "u": 20,
+          "v": 64
+        },
+        {
+          "u": 21,
+          "v": 62
+        },
+        {
+          "u": 21,
+          "v": 66
+        },
+        {
+          "u": 22,
+          "v": 23
+        },
+        {
+          "u": 22,
+          "v": 24
+        },
+        {
+          "u": 22,
+          "v": 69
+        },
+        {
+          "u": 22,
+          "v": 72
+        },
+        {
+          "u": 23,
+          "v": 60
+        },
+        {
+          "u": 23,
+          "v": 67
+        },
+        {
+          "u": 24,
+          "v": 70
+        },
+        {
+          "u": 24,
+          "v": 74
+        },
+        {
+          "u": 25,
+          "v": 26
+        },
+        {
+          "u": 25,
+          "v": 77
+        },
+        {
+          "u": 25,
+          "v": 81
+        },
+        {
+          "u": 26,
+          "v": 27
+        },
+        {
+          "u": 26,
+          "v": 75
+        },
+        {
+          "u": 26,
+          "v": 78
+        },
+        {
+          "u": 27,
+          "v": 71
+        },
+        {
+          "u": 27,
+          "v": 79
+        },
+        {
+          "u": 28,
+          "v": 29
+        },
+        {
+          "u": 28,
+          "v": 83
+        },
+        {
+          "u": 28,
+          "v": 86
+        },
+        {
+          "u": 29,
+          "v": 82
+        },
+        {
+          "u": 29,
+          "v": 87
+        },
+        {
+          "u": 30,
+          "v": 31
+        },
+        {
+          "u": 30,
+          "v": 89
+        },
+        {
+          "u": 30,
+          "v": 92
+        },
+        {
+          "u": 31,
+          "v": 90
+        },
+        {
+          "u": 31,
+          "v": 94
+        },
+        {
+          "u": 32,
+          "v": 33
+        },
+        {
+          "u": 32,
+          "v": 97
+        },
+        {
+          "u": 32,
+          "v": 101
+        },
+        {
+          "u": 33,
+          "v": 34
+        },
+        {
+          "u": 33,
+          "v": 95
+        },
+        {
+          "u": 33,
+          "v": 98
+        },
+        {
+          "u": 34,
+          "v": 91
+        },
+        {
+          "u": 34,
+          "v": 99
+        },
+        {
+          "u": 35,
+          "v": 36
+        },
+        {
+          "u": 35,
+          "v": 65
+        },
+        {
+          "u": 35,
+          "v": 103
+        },
+        {
+          "u": 36,
+          "v": 37
+        },
+        {
+          "u": 36,
+          "v": 104
+        },
+        {
+          "u": 36,
+          "v": 107
+        },
+        {
+          "u": 37,
+          "v": 102
+        },
+        {
+          "u": 37,
+          "v": 108
+        },
+        {
+          "u": 38,
+          "v": 39
+        },
+        {
+          "u": 38,
+          "v": 88
+        },
+        {
+          "u": 38,
+          "v": 110
+        },
+        {
+          "u": 39,
+          "v": 40
+        },
+        {
+          "u": 39,
+          "v": 111
+        },
+        {
+          "u": 39,
+          "v": 114
+        },
+        {
+          "u": 40,
+          "v": 112
+        },
+        {
+          "u": 40,
+          "v": 116
+        },
+        {
+          "u": 41,
+          "v": 42
+        },
+        {
+          "u": 41,
+          "v": 119
+        },
+        {
+          "u": 41,
+          "v": 122
+        },
+        {
+          "u": 42,
+          "v": 117
+        },
+        {
+          "u": 42,
+          "v": 120
+        },
+        {
+          "u": 43,
+          "v": 44
+        },
+        {
+          "u": 43,
+          "v": 115
+        },
+        {
+          "u": 43,
+          "v": 124
+        },
+        {
+          "u": 44,
+          "v": 45
+        },
+        {
+          "u": 44,
+          "v": 125
+        },
+        {
+          "u": 44,
+          "v": 128
+        },
+        {
+          "u": 45,
+          "v": 123
+        },
+        {
+          "u": 45,
+          "v": 129
+        },
+        {
+          "u": 46,
+          "v": 47
+        },
+        {
+          "u": 46,
+          "v": 130
+        },
+        {
+          "u": 46,
+          "v": 133
+        },
+        {
+          "u": 47,
+          "v": 48
+        },
+        {
+          "u": 47,
+          "v": 134
+        },
+        {
+          "u": 47,
+          "v": 137
+        },
+        {
+          "u": 48,
+          "v": 135
+        },
+        {
+          "u": 48,
+          "v": 139
+        },
+        {
+          "u": 49,
+          "v": 51
+        },
+        {
+          "u": 49,
+          "v": 131
+        },
+        {
+          "u": 49,
+          "v": 143
+        },
+        {
+          "u": 50,
+          "v": 51
+        },
+        {
+          "u": 50,
+          "v": 121
+        },
+        {
+          "u": 50,
+          "v": 142
+        },
+        {
+          "u": 51,
+          "v": 140
+        },
+        {
+          "u": 51,
+          "v": 145
+        },
+        {
+          "u": 52,
+          "v": 53
+        },
+        {
+          "u": 52,
+          "v": 138
+        },
+        {
+          "u": 52,
+          "v": 146
+        },
+        {
+          "u": 53,
+          "v": 147
+        },
+        {
+          "u": 53,
+          "v": 150
+        },
+        {
+          "u": 54,
+          "v": 56
+        },
+        {
+          "u": 54,
+          "v": 84
+        },
+        {
+          "u": 54,
+          "v": 156
+        },
+        {
+          "u": 55,
+          "v": 56
+        },
+        {
+          "u": 55,
+          "v": 152
+        },
+        {
+          "u": 55,
+          "v": 155
+        },
+        {
+          "u": 56,
+          "v": 153
+        },
+        {
+          "u": 56,
+          "v": 158
+        },
+        {
+          "u": 57,
+          "v": 58
+        },
+        {
+          "u": 57,
+          "v": 59
+        },
+        {
+          "u": 57,
+          "v": 161
+        },
+        {
+          "u": 57,
+          "v": 162
+        },
+        {
+          "u": 58,
+          "v": 151
+        },
+        {
+          "u": 58,
+          "v": 159
+        },
+        {
+          "u": 59,
+          "v": 149
+        },
+        {
+          "u": 59,
+          "v": 164
+        },
+        {
+          "u": 60,
+          "v": 61
+        },
+        {
+          "u": 62,
+          "v": 63
+        },
+        {
+          "u": 63,
+          "v": 64
+        },
+        {
+          "u": 65,
+          "v": 66
+        },
+        {
+          "u": 67,
+          "v": 68
+        },
+        {
+          "u": 68,
+          "v": 69
+        },
+        {
+          "u": 70,
+          "v": 71
+        },
+        {
+          "u": 72,
+          "v": 73
+        },
+        {
+          "u": 73,
+          "v": 74
+        },
+        {
+          "u": 75,
+          "v": 76
+        },
+        {
+          "u": 76,
+          "v": 77
+        },
+        {
+          "u": 78,
+          "v": 80
+        },
+        {
+          "u": 79,
+          "v": 80
+        },
+        {
+          "u": 81,
+          "v": 82
+        },
+        {
+          "u": 83,
+          "v": 84
+        },
+        {
+          "u": 85,
+          "v": 86
+        },
+        {
+          "u": 85,
+          "v": 87
+        },
+        {
+          "u": 88,
+          "v": 89
+        },
+        {
+          "u": 90,
+          "v": 91
+        },
+        {
+          "u": 92,
+          "v": 93
+        },
+        {
+          "u": 93,
+          "v": 94
+        },
+        {
+          "u": 95,
+          "v": 96
+        },
+        {
+          "u": 96,
+          "v": 97
+        },
+        {
+          "u": 98,
+          "v": 100
+        },
+        {
+          "u": 99,
+          "v": 100
+        },
+        {
+          "u": 101,
+          "v": 102
+        },
+        {
+          "u": 103,
+          "v": 105
+        },
+        {
+          "u": 104,
+          "v": 105
+        },
+        {
+          "u": 106,
+          "v": 107
+        },
+        {
+          "u": 106,
+          "v": 108
+        },
+        {
+          "u": 109,
+          "v": 110
+        },
+        {
+          "u": 109,
+          "v": 111
+        },
+        {
+          "u": 112,
+          "v": 113
+        },
+        {
+          "u": 113,
+          "v": 114
+        },
+        {
+          "u": 115,
+          "v": 116
+        },
+        {
+          "u": 117,
+          "v": 118
+        },
+        {
+          "u": 118,
+          "v": 119
+        },
+        {
+          "u": 120,
+          "v": 121
+        },
+        {
+          "u": 122,
+          "v": 123
+        },
+        {
+          "u": 124,
+          "v": 126
+        },
+        {
+          "u": 125,
+          "v": 126
+        },
+        {
+          "u": 127,
+          "v": 128
+        },
+        {
+          "u": 127,
+          "v": 129
+        },
+        {
+          "u": 130,
+          "v": 131
+        },
+        {
+          "u": 132,
+          "v": 133
+        },
+        {
+          "u": 132,
+          "v": 134
+        },
+        {
+          "u": 135,
+          "v": 136
+        },
+        {
+          "u": 136,
+          "v": 137
+        },
+        {
+          "u": 138,
+          "v": 139
+        },
+        {
+          "u": 140,
+          "v": 141
+        },
+        {
+          "u": 141,
+          "v": 142
+        },
+        {
+          "u": 143,
+          "v": 144
+        },
+        {
+          "u": 144,
+          "v": 145
+        },
+        {
+          "u": 146,
+          "v": 148
+        },
+        {
+          "u": 147,
+          "v": 148
+        },
+        {
+          "u": 149,
+          "v": 150
+        },
+        {
+          "u": 151,
+          "v": 152
+        },
+        {
+          "u": 153,
+          "v": 154
+        },
+        {
+          "u": 154,
+          "v": 155
+        },
+        {
+          "u": 156,
+          "v": 157
+        },
+        {
+          "u": 157,
+          "v": 158
+        },
+        {
+          "u": 159,
+          "v": 160
+        },
+        {
+          "u": 160,
+          "v": 161
+        },
+        {
+          "u": 162,
+          "v": 163
+        },
+        {
+          "u": 163,
+          "v": 164
+        }
+      ],
+      "faces": [
+        {
+          "id": 0,
+          "vertex_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 1,
+          "vertex_ids": [
+            0,
+            1,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": 2,
+          "vertex_ids": [
+            8,
+            1,
+            2,
+            9,
+            10
+          ]
+        },
+        {
+          "id": 3,
+          "vertex_ids": [
+            11,
+            12,
+            2,
+            3,
+            13
+          ]
+        },
+        {
+          "id": 4,
+          "vertex_ids": [
+            14,
+            15,
+            16,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 5,
+          "vertex_ids": [
+            0,
+            17,
+            18,
+            19,
+            4
+          ]
+        },
+        {
+          "id": 6,
+          "vertex_ids": [
+            8,
+            1,
+            5,
+            20,
+            21
+          ]
+        },
+        {
+          "id": 7,
+          "vertex_ids": [
+            22,
+            23,
+            5,
+            6,
+            24
+          ]
+        },
+        {
+          "id": 8,
+          "vertex_ids": [
+            25,
+            26,
+            27,
+            6,
+            7
+          ]
+        },
+        {
+          "id": 9,
+          "vertex_ids": [
+            0,
+            17,
+            28,
+            29,
+            7
+          ]
+        },
+        {
+          "id": 10,
+          "vertex_ids": [
+            30,
+            12,
+            2,
+            9,
+            31
+          ]
+        },
+        {
+          "id": 11,
+          "vertex_ids": [
+            32,
+            33,
+            34,
+            9,
+            10
+          ]
+        },
+        {
+          "id": 12,
+          "vertex_ids": [
+            8,
+            35,
+            36,
+            37,
+            10
+          ]
+        },
+        {
+          "id": 13,
+          "vertex_ids": [
+            11,
+            12,
+            38,
+            39,
+            40
+          ]
+        },
+        {
+          "id": 14,
+          "vertex_ids": [
+            41,
+            42,
+            16,
+            3,
+            13
+          ]
+        },
+        {
+          "id": 15,
+          "vertex_ids": [
+            11,
+            43,
+            44,
+            45,
+            13
+          ]
+        },
+        {
+          "id": 16,
+          "vertex_ids": [
+            14,
+            15,
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "id": 17,
+          "vertex_ids": [
+            49,
+            15,
+            16,
+            50,
+            51
+          ]
+        },
+        {
+          "id": 18,
+          "vertex_ids": [
+            14,
+            52,
+            53,
+            19,
+            4
+          ]
+        },
+        {
+          "id": 19,
+          "vertex_ids": [
+            54,
+            17,
+            18,
+            55,
+            56
+          ]
+        },
+        {
+          "id": 20,
+          "vertex_ids": [
+            57,
+            58,
+            18,
+            19,
+            59
+          ]
+        },
+        {
+          "id": 21,
+          "vertex_ids": [
+            60,
+            23,
+            5,
+            20,
+            61
+          ]
+        },
+        {
+          "id": 22,
+          "vertex_ids": [
+            62,
+            63,
+            64,
+            20,
+            21
+          ]
+        },
+        {
+          "id": 23,
+          "vertex_ids": [
+            8,
+            35,
+            65,
+            66,
+            21
+          ]
+        },
+        {
+          "id": 24,
+          "vertex_ids": [
+            22,
+            23,
+            67,
+            68,
+            69
+          ]
+        },
+        {
+          "id": 25,
+          "vertex_ids": [
+            70,
+            71,
+            27,
+            6,
+            24
+          ]
+        },
+        {
+          "id": 26,
+          "vertex_ids": [
+            22,
+            72,
+            73,
+            74,
+            24
+          ]
+        },
+        {
+          "id": 27,
+          "vertex_ids": [
+            25,
+            26,
+            75,
+            76,
+            77
+          ]
+        },
+        {
+          "id": 28,
+          "vertex_ids": [
+            78,
+            26,
+            27,
+            79,
+            80
+          ]
+        },
+        {
+          "id": 29,
+          "vertex_ids": [
+            25,
+            81,
+            82,
+            29,
+            7
+          ]
+        },
+        {
+          "id": 30,
+          "vertex_ids": [
+            54,
+            17,
+            28,
+            83,
+            84
+          ]
+        },
+        {
+          "id": 31,
+          "vertex_ids": [
+            85,
+            86,
+            28,
+            29,
+            87
+          ]
+        },
+        {
+          "id": 32,
+          "vertex_ids": [
+            30,
+            12,
+            38,
+            88,
+            89
+          ]
+        },
+        {
+          "id": 33,
+          "vertex_ids": [
+            90,
+            91,
+            34,
+            9,
+            31
+          ]
+        },
+        {
+          "id": 34,
+          "vertex_ids": [
+            30,
+            92,
+            93,
+            94,
+            31
+          ]
+        },
+        {
+          "id": 35,
+          "vertex_ids": [
+            32,
+            33,
+            95,
+            96,
+            97
+          ]
+        },
+        {
+          "id": 36,
+          "vertex_ids": [
+            98,
+            33,
+            34,
+            99,
+            100
+          ]
+        },
+        {
+          "id": 37,
+          "vertex_ids": [
+            32,
+            101,
+            102,
+            37,
+            10
+          ]
+        },
+        {
+          "id": 38,
+          "vertex_ids": [
+            103,
+            35,
+            36,
+            104,
+            105
+          ]
+        },
+        {
+          "id": 39,
+          "vertex_ids": [
+            106,
+            107,
+            36,
+            37,
+            108
+          ]
+        },
+        {
+          "id": 40,
+          "vertex_ids": [
+            109,
+            110,
+            38,
+            39,
+            111
+          ]
+        },
+        {
+          "id": 41,
+          "vertex_ids": [
+            112,
+            113,
+            114,
+            39,
+            40
+          ]
+        },
+        {
+          "id": 42,
+          "vertex_ids": [
+            11,
+            43,
+            115,
+            116,
+            40
+          ]
+        },
+        {
+          "id": 43,
+          "vertex_ids": [
+            41,
+            42,
+            117,
+            118,
+            119
+          ]
+        },
+        {
+          "id": 44,
+          "vertex_ids": [
+            120,
+            42,
+            16,
+            50,
+            121
+          ]
+        },
+        {
+          "id": 45,
+          "vertex_ids": [
+            41,
+            122,
+            123,
+            45,
+            13
+          ]
+        },
+        {
+          "id": 46,
+          "vertex_ids": [
+            124,
+            43,
+            44,
+            125,
+            126
+          ]
+        },
+        {
+          "id": 47,
+          "vertex_ids": [
+            127,
+            128,
+            44,
+            45,
+            129
+          ]
+        },
+        {
+          "id": 48,
+          "vertex_ids": [
+            49,
+            15,
+            46,
+            130,
+            131
+          ]
+        },
+        {
+          "id": 49,
+          "vertex_ids": [
+            132,
+            133,
+            46,
+            47,
+            134
+          ]
+        },
+        {
+          "id": 50,
+          "vertex_ids": [
+            135,
+            136,
+            137,
+            47,
+            48
+          ]
+        },
+        {
+          "id": 51,
+          "vertex_ids": [
+            14,
+            52,
+            138,
+            139,
+            48
+          ]
+        },
+        {
+          "id": 52,
+          "vertex_ids": [
+            140,
+            141,
+            142,
+            50,
+            51
+          ]
+        },
+        {
+          "id": 53,
+          "vertex_ids": [
+            49,
+            143,
+            144,
+            145,
+            51
+          ]
+        },
+        {
+          "id": 54,
+          "vertex_ids": [
+            146,
+            52,
+            53,
+            147,
+            148
+          ]
+        },
+        {
+          "id": 55,
+          "vertex_ids": [
+            149,
+            150,
+            53,
+            19,
+            59
+          ]
+        },
+        {
+          "id": 56,
+          "vertex_ids": [
+            151,
+            58,
+            18,
+            55,
+            152
+          ]
+        },
+        {
+          "id": 57,
+          "vertex_ids": [
+            153,
+            154,
+            155,
+            55,
+            56
+          ]
+        },
+        {
+          "id": 58,
+          "vertex_ids": [
+            54,
+            156,
+            157,
+            158,
+            56
+          ]
+        },
+        {
+          "id": 59,
+          "vertex_ids": [
+            57,
+            58,
+            159,
+            160,
+            161
+          ]
+        },
+        {
+          "id": 60,
+          "vertex_ids": [
+            57,
+            162,
+            163,
+            164,
+            59
+          ]
+        }
+      ],
+      "boundary_vertex_ids": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164
+      ],
+      "interior_vertex_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "notes": [
+      "Truncated face-centered {5,4} tiling in Poincar\u00e9 disk, depth=3.",
+      "Open patch has disk topology (\u03c7\u22481); closed \u03c7<0 requires boundary identification.",
+      "Target regular degree q=4; interior vertices aim for deg=4."
+    ]
+  },
+  "closed_surface_family": [
+    {
+      "schlafli": {
+        "p": 5,
+        "q": 4
+      },
+      "closed": true,
+      "n_vertices_V": 10,
+      "n_edges_E": 20,
+      "n_faces_F": 8,
+      "euler_characteristic_chi": -2,
+      "genus_g": 2.0,
+      "logical_qubits_k_surface_code": 4,
+      "physical_qubits_n_edge": 20,
+      "physical_qubits_n_vertex": 10,
+      "rate_k_over_n_edge": 0.2,
+      "rate_k_over_n_vertex": 0.4,
+      "asymptotic_rate_edge": 0.1,
+      "asymptotic_rate_vertex": 0.2,
+      "notes": [
+        "Closed {5,4}: \u03c7 = \u2212F/4 = \u2212E/10 < 0 (hyperbolic type).",
+        "k = 2g = 2 \u2212 \u03c7 for surface-code homology (standard counting).",
+        "Edge-qubit convention is common for CSS hyperbolic surface codes; rate \u2192 1/10.",
+        "Not a Stim circuit \u2014 encoding counts only."
+      ]
+    },
+    {
+      "schlafli": {
+        "p": 5,
+        "q": 4
+      },
+      "closed": true,
+      "n_vertices_V": 20,
+      "n_edges_E": 40,
+      "n_faces_F": 16,
+      "euler_characteristic_chi": -4,
+      "genus_g": 3.0,
+      "logical_qubits_k_surface_code": 6,
+      "physical_qubits_n_edge": 40,
+      "physical_qubits_n_vertex": 20,
+      "rate_k_over_n_edge": 0.15,
+      "rate_k_over_n_vertex": 0.3,
+      "asymptotic_rate_edge": 0.1,
+      "asymptotic_rate_vertex": 0.2,
+      "notes": [
+        "Closed {5,4}: \u03c7 = \u2212F/4 = \u2212E/10 < 0 (hyperbolic type).",
+        "k = 2g = 2 \u2212 \u03c7 for surface-code homology (standard counting).",
+        "Edge-qubit convention is common for CSS hyperbolic surface codes; rate \u2192 1/10.",
+        "Not a Stim circuit \u2014 encoding counts only."
+      ]
+    },
+    {
+      "schlafli": {
+        "p": 5,
+        "q": 4
+      },
+      "closed": true,
+      "n_vertices_V": 30,
+      "n_edges_E": 60,
+      "n_faces_F": 24,
+      "euler_characteristic_chi": -6,
+      "genus_g": 4.0,
+      "logical_qubits_k_surface_code": 8,
+      "physical_qubits_n_edge": 60,
+      "physical_qubits_n_vertex": 30,
+      "rate_k_over_n_edge": 0.13333333333333333,
+      "rate_k_over_n_vertex": 0.26666666666666666,
+      "asymptotic_rate_edge": 0.1,
+      "asymptotic_rate_vertex": 0.2,
+      "notes": [
+        "Closed {5,4}: \u03c7 = \u2212F/4 = \u2212E/10 < 0 (hyperbolic type).",
+        "k = 2g = 2 \u2212 \u03c7 for surface-code homology (standard counting).",
+        "Edge-qubit convention is common for CSS hyperbolic surface codes; rate \u2192 1/10.",
+        "Not a Stim circuit \u2014 encoding counts only."
+      ]
+    },
+    {
+      "schlafli": {
+        "p": 5,
+        "q": 4
+      },
+      "closed": true,
+      "n_vertices_V": 50,
+      "n_edges_E": 100,
+      "n_faces_F": 40,
+      "euler_characteristic_chi": -10,
+      "genus_g": 6.0,
+      "logical_qubits_k_surface_code": 12,
+      "physical_qubits_n_edge": 100,
+      "physical_qubits_n_vertex": 50,
+      "rate_k_over_n_edge": 0.12,
+      "rate_k_over_n_vertex": 0.24,
+      "asymptotic_rate_edge": 0.1,
+      "asymptotic_rate_vertex": 0.2,
+      "notes": [
+        "Closed {5,4}: \u03c7 = \u2212F/4 = \u2212E/10 < 0 (hyperbolic type).",
+        "k = 2g = 2 \u2212 \u03c7 for surface-code homology (standard counting).",
+        "Edge-qubit convention is common for CSS hyperbolic surface codes; rate \u2192 1/10.",
+        "Not a Stim circuit \u2014 encoding counts only."
+      ]
+    },
+    {
+      "schlafli": {
+        "p": 5,
+        "q": 4
+      },
+      "closed": true,
+      "n_vertices_V": 100,
+      "n_edges_E": 200,
+      "n_faces_F": 80,
+      "euler_characteristic_chi": -20,
+      "genus_g": 11.0,
+      "logical_qubits_k_surface_code": 22,
+      "physical_qubits_n_edge": 200,
+      "physical_qubits_n_vertex": 100,
+      "rate_k_over_n_edge": 0.11,
+      "rate_k_over_n_vertex": 0.22,
+      "asymptotic_rate_edge": 0.1,
+      "asymptotic_rate_vertex": 0.2,
+      "notes": [
+        "Closed {5,4}: \u03c7 = \u2212F/4 = \u2212E/10 < 0 (hyperbolic type).",
+        "k = 2g = 2 \u2212 \u03c7 for surface-code homology (standard counting).",
+        "Edge-qubit convention is common for CSS hyperbolic surface codes; rate \u2192 1/10.",
+        "Not a Stim circuit \u2014 encoding counts only."
+      ]
+    }
+  ],
+  "closed_surface_highlight": {
+    "schlafli": {
+      "p": 5,
+      "q": 4
+    },
+    "closed": true,
+    "n_vertices_V": 50,
+    "n_edges_E": 100,
+    "n_faces_F": 40,
+    "euler_characteristic_chi": -10,
+    "genus_g": 6.0,
+    "logical_qubits_k_surface_code": 12,
+    "physical_qubits_n_edge": 100,
+    "physical_qubits_n_vertex": 50,
+    "rate_k_over_n_edge": 0.12,
+    "rate_k_over_n_vertex": 0.24,
+    "asymptotic_rate_edge": 0.1,
+    "asymptotic_rate_vertex": 0.2,
+    "notes": [
+      "Closed {5,4}: \u03c7 = \u2212F/4 = \u2212E/10 < 0 (hyperbolic type).",
+      "k = 2g = 2 \u2212 \u03c7 for surface-code homology (standard counting).",
+      "Edge-qubit convention is common for CSS hyperbolic surface codes; rate \u2192 1/10.",
+      "Not a Stim circuit \u2014 encoding counts only."
+    ]
+  },
+  "curvature_summary": {
+    "combinatorial_phi_target": -0.2,
+    "polyhedral_K_target": -1.256637,
+    "mean_phi_interior": -0.2,
+    "mean_K_interior": -1.256637,
+    "negative_curvature": true
+  },
+  "encoding_summary": {
+    "convention": "edge qubits (CSS surface-code style)",
+    "highlight_n": 100,
+    "highlight_k": 12,
+    "highlight_chi": -10,
+    "highlight_genus": 6.0,
+    "highlight_rate_k_over_n": 0.12,
+    "asymptotic_rate": 0.1,
+    "compare_surface_code_rate": "planar/toric surface codes: k/n \u2192 0 as n grows; hyperbolic: k/n \u2192 constant > 0"
+  },
+  "rules": [
+    "Layer C geometry is peer-reviewed hyperbolic type {5,4} \u2014 not a verified Stim memory yet.",
+    "Open Poincar\u00e9 patch is truncated (disk topology); \u03c7<0 applies to closed surfaces.",
+    "No Monte Carlo / DEM until homology generators + circuit gates are specified.",
+    "Layer A (surface + Floquet) remains the job-ready QEC engine."
+  ]
+}

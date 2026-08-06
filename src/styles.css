@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-bg: #0a0a0b;
+  --color-bg-elevated: #121214;
+  --color-bg-subtle: #1a1a1e;
+  --color-bg-panel: #141418;
+  --color-fg: #f4f4f5;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #71717a;
+  --color-border: #2a2a30;
+  --color-border-strong: #3f3f48;
+  --color-accent: #5eead4;
+  --color-accent-dim: #2dd4bf;
+  --color-accent-fg: #042f2e;
+  --color-phase-r: #f87171;
+  --color-phase-g: #4ade80;
+  --color-phase-b: #60a5fa;
+  --color-syndrome: #fbbf24;
+  --color-error: #fb7185;
+  --color-ok: #34d399;
+  --color-danger: #f43f5e;
+  /* Compat aliases used by adapter components / optional /lab route */
+  --color-primary: #5eead4;
+  --color-primary-fg: #042f2e;
+  --color-muted: #a1a1aa;
+  --color-surface: #141418;
+  --color-surface-2: #1a1a1e;
+  --color-surface-3: #222228;
+  --color-floquet: #fb7185;
+  --color-warn: #fbbf24;
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+    color: var(--color-fg);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel {
+    background: var(--color-bg-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .lab-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-fg) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-fg) 4%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-subtle);
+    padding: 0.2rem 0.65rem;
+    font-size: 0.7rem;
+    color: var(--color-fg-muted);
+    white-space: nowrap;
+  }
+
+  .chip-ok {
+    border-color: color-mix(in oklab, var(--color-ok) 40%, var(--color-border));
+    color: var(--color-ok);
+    background: color-mix(in oklab, var(--color-ok) 12%, var(--color-bg-subtle));
+  }
+
+  .chip-primary {
+    border-color: color-mix(in oklab, var(--color-accent) 40%, var(--color-border));
+    color: var(--color-accent);
+    background: color-mix(in oklab, var(--color-accent) 12%, var(--color-bg-subtle));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,2 @@
+geometry_lab/ was not present in this workspace snapshot.
+Layer B UI uses public/data/geometry_lab_metrics.json instead.

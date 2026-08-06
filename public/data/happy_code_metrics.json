@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "phase": 1,
+  "title": "HaPPY depth-1 pure {5,4} greedy recovery",
+  "framing": "Tensor-network model of bulk-boundary encoding with greedy recovery (HaPPY).",
+  "prohibitions": [
+    "Do not claim simulation of physical AdS/CFT holographic spacetime in hardware.",
+    "Do not claim a 50% asymptotic erasure threshold for pure-pentagon HaPPY (literature: pure pentagon networks have no asymptotic threshold; rates are empirical)."
+  ],
+  "decoder": {
+    "name": "greedy_isometric_push",
+    "cell_resolve_rule": ">=3 of 6 legs known => resolve and push all legs known",
+    "contraction_bootstrap": "internal edge known when both sides have >=2 other known legs",
+    "wire_identification": "contracted leg ends share a wire; know one => know both"
+  },
+  "topology": {
+    "network": "pure_{5,4}_depth1_HaPPY",
+    "n_faces": 6,
+    "n_internal_edges": 10,
+    "n_radial_edges": 5,
+    "n_circumferential_edges": 5,
+    "total_spatial_leg_ends": 30,
+    "contracted_leg_ends": 20,
+    "n_physical_boundary": 10,
+    "k_bulk_logicals": 6,
+    "central_face": 0,
+    "computed_not_hardcoded": true,
+    "network_depth": 1
+  },
+  "n": 10,
+  "k": 6,
+  "gate_p1": {
+    "pass": true,
+    "p_erase": 0.0,
+    "central_bulk_recovery_rate": 1.0,
+    "full_multibulk_recovery_rate": 1.0
+  },
+  "monte_carlo": {
+    "p_erase_values": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "n_trials_per_point": 1000,
+    "seed": 42,
+    "elapsed_sec": 0.21356881800011251,
+    "points": [
+      {
+        "p_erase": 0.0,
+        "n_trials": 1000,
+        "central_bulk_recovery_rate": 1.0,
+        "full_multibulk_recovery_rate": 1.0,
+        "central_successes": 1000,
+        "full_successes": 1000
+      },
+      {
+        "p_erase": 0.1,
+        "n_trials": 1000,
+        "central_bulk_recovery_rate": 0.979,
+        "full_multibulk_recovery_rate": 0.979,
+        "central_successes": 979,
+        "full_successes": 979
+      },
+      {
+        "p_erase": 0.2,
+        "n_trials": 1000,
+        "central_bulk_recovery_rate": 0.848,
+        "full_multibulk_recovery_rate": 0.848,
+        "central_successes": 848,
+        "full_successes": 848
+      },
+      {
+        "p_erase": 0.3,
+        "n_trials": 1000,
+        "central_bulk_recovery_rate": 0.664,
+        "full_multibulk_recovery_rate": 0.664,
+        "central_successes": 664,
+        "full_successes": 664
+      },
+      {
+        "p_erase": 0.4,
+        "n_trials": 1000,
+        "central_bulk_recovery_rate": 0.43,
+        "full_multibulk_recovery_rate": 0.43,
+        "central_successes": 430,
+        "full_successes": 430
+      },
+      {
+        "p_erase": 0.5,
+        "n_trials": 1000,
+        "central_bulk_recovery_rate": 0.203,
+        "full_multibulk_recovery_rate": 0.203,
+        "central_successes": 203,
+        "full_successes": 203
+      }
+    ]
+  },
+  "notes": [
+    "n and k computed from graph: n = 6*5 - 2*10, k = n_faces.",
+    "Phase 0 perfect tensor isometry assumed (combinatorial recovery rule).",
+    "Rates are finite-size empirical greedy success probabilities, not thresholds."
+  ],
+  "network_depth": 1
+}

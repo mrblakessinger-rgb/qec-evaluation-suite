@@ -1,0 +1,435 @@
+{
+  "schema_version": 2,
+  "layer": "B_geometry_lab",
+  "status": "educational_exploration",
+  "label": "Composite Geometry Analysis (Non-QEC Baseline)",
+  "ui_subtitle": "Geometry Exploration & Invariant Mapping \u2014 Not Circuit-Level QEC",
+  "generated_at": "2026-08-04T15:32:50.818690+00:00",
+  "unit_cell": {
+    "source": "parametric_generate_asymmetric_composite_cell",
+    "scale": 1.0,
+    "periods": {
+      "Lx": 3.4499999999999997,
+      "Ly": 1.7249999999999999
+    },
+    "tiles": 3,
+    "shapes": [
+      {
+        "name": "small_triangle",
+        "coordinates": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.866,
+            0.0
+          ]
+        ],
+        "is_placeholder": true
+      },
+      {
+        "name": "oblong_triangle",
+        "coordinates": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.5,
+            0.2,
+            0.0
+          ],
+          [
+            1.8,
+            1.2,
+            0.0
+          ]
+        ],
+        "is_placeholder": true
+      },
+      {
+        "name": "asymmetric_pentagon",
+        "coordinates": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.866,
+            0.0
+          ],
+          [
+            1.8,
+            1.2,
+            0.0
+          ],
+          [
+            0.2,
+            1.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.8,
+            0.0
+          ]
+        ],
+        "is_placeholder": true
+      }
+    ],
+    "notes": [
+      "Parametric T1 + T2 + P1 with shared vertices.",
+      "PLACEHOLDER parametric geometry \u2014 replace with user coords when ready."
+    ]
+  },
+  "adjacency": {
+    "nodes": [
+      {
+        "id": 0,
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": 1,
+        "pos": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": 2,
+        "pos": [
+          0.5,
+          0.866,
+          0.0
+        ]
+      },
+      {
+        "id": 3,
+        "pos": [
+          2.5,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "id": 4,
+        "pos": [
+          1.8,
+          1.2,
+          0.0
+        ]
+      },
+      {
+        "id": 5,
+        "pos": [
+          0.2,
+          1.5,
+          0.0
+        ]
+      },
+      {
+        "id": 6,
+        "pos": [
+          -0.5,
+          0.8,
+          0.0
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "u": 0,
+        "v": 1,
+        "shape": "small_triangle"
+      },
+      {
+        "u": 0,
+        "v": 2,
+        "shape": "asymmetric_pentagon"
+      },
+      {
+        "u": 0,
+        "v": 6,
+        "shape": "asymmetric_pentagon"
+      },
+      {
+        "u": 1,
+        "v": 2,
+        "shape": "small_triangle"
+      },
+      {
+        "u": 1,
+        "v": 3,
+        "shape": "oblong_triangle"
+      },
+      {
+        "u": 1,
+        "v": 4,
+        "shape": "oblong_triangle"
+      },
+      {
+        "u": 2,
+        "v": 4,
+        "shape": "asymmetric_pentagon"
+      },
+      {
+        "u": 3,
+        "v": 4,
+        "shape": "oblong_triangle"
+      },
+      {
+        "u": 4,
+        "v": 5,
+        "shape": "asymmetric_pentagon"
+      },
+      {
+        "u": 5,
+        "v": 6,
+        "shape": "asymmetric_pentagon"
+      }
+    ],
+    "faces": [
+      {
+        "name": "small_triangle",
+        "vertex_ids": [
+          0,
+          1,
+          2
+        ],
+        "is_placeholder": true
+      },
+      {
+        "name": "oblong_triangle",
+        "vertex_ids": [
+          1,
+          3,
+          4
+        ],
+        "is_placeholder": true
+      },
+      {
+        "name": "asymmetric_pentagon",
+        "vertex_ids": [
+          0,
+          2,
+          4,
+          5,
+          6
+        ],
+        "is_placeholder": true
+      }
+    ]
+  },
+  "composite_graph": {
+    "vertex_count": 7,
+    "edge_count": 10,
+    "face_count": 3,
+    "euler_characteristic_chi": 0.0,
+    "derived_genus": 1.0,
+    "degree_summary": {
+      "min": 2,
+      "max": 4,
+      "avg": 2.8571
+    },
+    "face_distribution": {
+      "triangles": 2,
+      "pentagons": 1,
+      "other": 0
+    },
+    "max_degree_leq_3": false,
+    "is_3_edge_colorable": false,
+    "girth": 3,
+    "is_placeholder_geometry": true,
+    "notes": [
+      "Open unit cell invariants (input faces only) unless periodic wrap applied.",
+      "max_degree_leq_3 is necessary but not sufficient for 3-edge-colorability."
+    ]
+  },
+  "periodic_wrap": {
+    "tiles_x": 3,
+    "tiles_y": 3,
+    "Lx": 3.4499999999999997,
+    "Ly": 1.7249999999999999,
+    "vertex_count": 7,
+    "edge_count": 10,
+    "face_count": 3,
+    "euler_characteristic_chi": 0.0,
+    "derived_genus": 1.0,
+    "degree_summary": {
+      "min": 2,
+      "max": 4,
+      "avg": 2.8571
+    },
+    "is_connected": true,
+    "notes": [
+      "Periodic identification via (x mod Lx, y mod Ly).",
+      "Faces deduped by vertex set after wrap (no double-count on lattice).",
+      "Non-tiling unit cells leave gaps; \u03c7=0 is not automatic.",
+      "topology_match_wrapped requires \u03c7\u22480 and genus\u22481 after gluing."
+    ],
+    "adjacency_preview": {
+      "node_count": 7,
+      "edge_count": 10,
+      "face_count_reported": 3
+    }
+  },
+  "gaussian_curvature": {
+    "vertices": [
+      {
+        "vertex_id": 0,
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angle_sum_rad": 2.129396,
+        "K": 4.15379,
+        "incident_faces": 2,
+        "likely_boundary": false,
+        "class": "spherical"
+      },
+      {
+        "vertex_id": 1,
+        "pos": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "angle_sum_rad": 1.897427,
+        "K": 4.385758,
+        "incident_faces": 2,
+        "likely_boundary": false,
+        "class": "spherical"
+      },
+      {
+        "vertex_id": 2,
+        "pos": [
+          0.5,
+          0.866,
+          0.0
+        ],
+        "angle_sum_rad": 3.393115,
+        "K": 2.890071,
+        "incident_faces": 2,
+        "likely_boundary": false,
+        "class": "spherical"
+      },
+      {
+        "vertex_id": 3,
+        "pos": [
+          2.5,
+          0.2,
+          0.0
+        ],
+        "angle_sum_rad": 1.092622,
+        "K": 5.190563,
+        "incident_faces": 1,
+        "likely_boundary": true,
+        "class": "boundary_incomplete"
+      },
+      {
+        "vertex_id": 4,
+        "pos": [
+          1.8,
+          1.2,
+          0.0
+        ],
+        "angle_sum_rad": 1.63556,
+        "K": 4.647625,
+        "incident_faces": 2,
+        "likely_boundary": false,
+        "class": "spherical"
+      },
+      {
+        "vertex_id": 5,
+        "pos": [
+          0.2,
+          1.5,
+          0.0
+        ],
+        "angle_sum_rad": 2.170847,
+        "K": 4.112339,
+        "incident_faces": 1,
+        "likely_boundary": true,
+        "class": "boundary_incomplete"
+      },
+      {
+        "vertex_id": 6,
+        "pos": [
+          -0.5,
+          0.8,
+          0.0
+        ],
+        "angle_sum_rad": 1.797595,
+        "K": 4.48559,
+        "incident_faces": 1,
+        "likely_boundary": true,
+        "class": "boundary_incomplete"
+      }
+    ],
+    "summary": {
+      "sum_K_all": 29.865736,
+      "sum_K_interior": 16.077244,
+      "mean_K_interior": 4.019311,
+      "n_flat_interior": 0,
+      "n_hyperbolic_interior": 0,
+      "n_spherical_interior": 4,
+      "n_boundary": 3,
+      "notes": [
+        "K(v) = 2\u03c0 \u2212 \u03a3 \u03b8_i (angle defect).",
+        "Boundary vertices of an open cell have incomplete link \u2192 large K; ignore for flatness.",
+        "Sustained K < 0 on interior vertices is a hyperbolic signal (Layer C bridge)."
+      ]
+    }
+  },
+  "honeycomb_torus_benchmark": {
+    "vertex_count": 32,
+    "edge_count": 48,
+    "face_count": 16,
+    "euler_characteristic_chi": 0.0,
+    "derived_genus": 1.0,
+    "degree_summary": {
+      "min": 3,
+      "max": 3,
+      "avg": 3.0
+    },
+    "face_distribution": {
+      "triangles": 0,
+      "pentagons": 0,
+      "other": 16
+    },
+    "max_degree_leq_3": true,
+    "is_3_edge_colorable": true,
+    "girth": 6,
+    "is_placeholder_geometry": false,
+    "notes": [
+      "NetworkX hexagonal_lattice_graph(4,4, periodic=True)",
+      "Closed torus reference \u2014 hex faces, 3-regular."
+    ]
+  },
+  "topology_match": false,
+  "topology_match_wrapped": false,
+  "rules": [
+    "Layer B does not claim QEC error suppression.",
+    "Open topology_match requires \u03c7=0, genus=1, 3-regular, 3-edge-colorable.",
+    "Wrapped match requires \u03c7=0, genus=1, connected, 3-regular (\u03c7 alone is weak).",
+    "K(v)<0 on interior vertices is a hyperbolic signal toward Layer C.",
+    "Layer A (surface + Floquet Stim) remains the science core."
+  ]
+}
