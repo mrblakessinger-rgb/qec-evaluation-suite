@@ -2,6 +2,7 @@ import type {
   FloquetCompareData,
   GeometryLabData,
   HappyCodeMetrics,
+  HappyGeAblationMetrics,
   HyperbolicLabData,
   SurfaceBaselineData,
 } from "./types";
@@ -30,6 +31,12 @@ export function loadHyperbolicLab() {
 
 export function loadHappyCodeMetrics() {
   return fetchJson<HappyCodeMetrics>("/data/happy_code_metrics.json");
+}
+
+export function loadHappyGeAblationMetrics() {
+  return fetchJson<HappyGeAblationMetrics>(
+    "/data/happy_ge_ablation_metrics.json",
+  );
 }
 
 export async function loadAllTelemetry() {

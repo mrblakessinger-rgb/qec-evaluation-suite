@@ -1,8 +1,21 @@
-import { Activity, Play, RefreshCw } from "lucide-react";
+import { Activity, Pause, Play, RefreshCw, RotateCcw, SkipForward } from "lucide-react";
+import {
+  ROUND_PLAYBACK_MS,
+  phaseAtRound,
+  phaseLabel,
+} from "@/lib/floquet-sim";
+import {
+  FLOQUET_PHASE_FREQ_HZ,
+  FLOQUET_PULSE_MS,
+} from "@/lib/qec/floquet-sonifier";
 import { useLabStore } from "@/lib/qec/store";
 import { FAMILY_LABELS, type CodeFamily } from "@/lib/qec/types";
 import { cn } from "@/lib/utils";
 
+/**
+ * Left-column Experiment Controls for the Educational explorer.
+ * Order (bottom): … → Sweep thresholds → Play R→G→B clock → Schedule audio.
+ */
 export function ControlPanel() {
   const family = useLabStore((s) => s.family);
   const size = useLabStore((s) => s.size);
@@ -12,6 +25,10 @@ export function ControlPanel() {
   const highlightPhase = useLabStore((s) => s.highlightPhase);
   const compareSurface = useLabStore((s) => s.compareSurface);
   const lattice = useLabStore((s) => s.lattice);
+  const currentRound = useLabStore((s) => s.currentRound);
+  const isPlaying = useLabStore((s) => s.isPlaying);
+  const scheduleAudioOn = useLabStore((s) => s.scheduleAudioOn);
+  const activePhase = useLabStore((s) => s.activePhase);
   const setFamily = useLabStore((s) => s.setFamily);
   const setSize = useLabStore((s) => s.setSize);
   const setP = useLabStore((s) => s.setP);
@@ -23,15 +40,23 @@ export function ControlPanel() {
   const reseed = useLabStore((s) => s.reseed);
   const runMc = useLabStore((s) => s.runMc);
   const sweepThresholds = useLabStore((s) => s.sweepThresholds);
-  const playClock = useLabStore((s) => s.playClock);
+  const stepRound = useLabStore((s) => s.stepRound);
+  const togglePlay = useLabStore((s) => s.togglePlay);
+  const resetRound = useLabStore((s) => s.resetRound);
+  const setScheduleAudio = useLabStore((s) => s.setScheduleAudio);
+
+  const phase = activePhase ?? phaseAtRound(currentRound);
 
   return (
-    <div className="panel space-y-4 p-4">
+    <div className="panel space-y-4 p-4" data-testid="experiment-controls">
       <div>
         <p className="text-xs font-medium tracking-wide text-fg-subtle uppercase">
           Experiment controls
         </p>
         <h3 className="text-sm font-semibold">Noise & schedule</h3>
+        <p className="mono mt-1 text-[11px] text-fg-muted">
+          round {currentRound} · {phaseLabel(phase)}
+        </p>
       </div>
 
       <label className="block space-y-1.5 text-xs">
@@ -153,13 +178,97 @@ export function ControlPanel() {
         Sweep thresholds
       </button>
 
-      <button
-        type="button"
-        onClick={playClock}
-        className="w-full rounded-md border border-border bg-bg-subtle px-3 py-2.5 text-xs font-medium hover:border-border-strong"
-      >
-        ▶ Play R→G→B clock
-      </button>
+      {/* —— Clock + Schedule audio (exact placement: audio directly under Play) —— */}
+      <div className="space-y-2 border-t border-border pt-3">
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={stepRound}
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-md border border-border bg-bg-subtle px-2.5 py-2 text-[11px] font-medium hover:border-border-strong"
+          >
+            <SkipForward className="size-3.5" />
+            Step
+          </button>
+          <button
+            type="button"
+            onClick={resetRound}
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-md border border-border bg-bg-subtle px-2.5 py-2 text-[11px] font-medium hover:border-border-strong"
+          >
+            <RotateCcw className="size-3.5" />
+            Reset
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={togglePlay}
+          className={cn(
+            "flex w-full min-h-[44px] items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-xs font-semibold",
+            isPlaying
+              ? "border-accent/40 bg-accent/15 text-accent"
+              : "border-border bg-bg-subtle hover:border-border-strong",
+          )}
+        >
+          {isPlaying ? (
+            <>
+              <Pause className="size-3.5" />
+              Pause R→G→B clock
+            </>
+          ) : (
+            <>
+              <Play className="size-3.5" />
+              Play R→G→B clock
+            </>
+          )}
+        </button>
+
+        {/* REQUIRED: full-width Schedule audio row immediately below Play */}
+        <div
+          id="schedule-audio-control"
+          data-testid="schedule-audio-control"
+          className="w-full space-y-1.5 rounded-md border border-accent/30 bg-accent/5 p-2"
+        >
+          <div className="text-[12px] font-medium text-fg">Schedule audio</div>
+          <div
+            className="grid w-full grid-cols-2 gap-1 rounded-md border border-border bg-bg p-1"
+            role="group"
+            aria-label="Schedule audio Off or On"
+          >
+            <button
+              type="button"
+              onClick={() => void setScheduleAudio(false)}
+              className={cn(
+                "min-h-[44px] w-full rounded-md text-sm font-semibold transition",
+                !scheduleAudioOn
+                  ? "bg-bg-elevated text-fg shadow-sm"
+                  : "text-fg-muted hover:text-fg",
+              )}
+            >
+              Off
+            </button>
+            <button
+              type="button"
+              onClick={() => void setScheduleAudio(true)}
+              className={cn(
+                "min-h-[44px] w-full rounded-md text-sm font-semibold transition",
+                scheduleAudioOn
+                  ? "bg-accent text-accent-fg shadow-sm"
+                  : "text-fg-muted hover:text-fg",
+              )}
+            >
+              On
+            </button>
+          </div>
+          <p className="text-[12px] leading-snug text-fg-muted">
+            Phase-onset tones (UX cue, not a physics observable)
+          </p>
+          <p className="text-[10px] text-fg-subtle">
+            {FLOQUET_PULSE_MS} ms pulse · R {FLOQUET_PHASE_FREQ_HZ.R} / G{" "}
+            {FLOQUET_PHASE_FREQ_HZ.G} / B {FLOQUET_PHASE_FREQ_HZ.B} Hz ·{" "}
+            {ROUND_PLAYBACK_MS} ms/round · default off
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

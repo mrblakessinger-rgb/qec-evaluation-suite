@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
 import { HappyAboutMethods } from "@/components/qec/HappyAboutMethods";
-import {
-  HappyTelemetryPanel,
-  PoincareDepth1Visualizer,
-} from "@/components/qec/HappyTelemetryPanel";
+import { HappyLiveDisk } from "@/components/qec/HappyLiveDisk";
+import { HappyTelemetryPanel } from "@/components/qec/HappyTelemetryPanel";
 import { HappyStressPanel } from "@/components/qec/HappyStressPanel";
+import { HappyGeAblationPanel } from "@/components/qec/HappyGeAblationPanel";
 import {
   loadGeometryLab,
   loadHappyCodeMetrics,
+  loadHappyGeAblationMetrics,
   loadHyperbolicLab,
 } from "@/lib/data/load";
 import type {
   GeometryLabData,
   HappyCodeMetrics,
+  HappyGeAblationMetrics,
   HyperbolicLabData,
 } from "@/lib/data/types";
 import { cn, fmtNum } from "@/lib/utils";
@@ -24,14 +25,23 @@ export function GeometryLabToggle() {
   const [geometry, setGeometry] = useState<GeometryLabData | null>(null);
   const [hyperbolic, setHyperbolic] = useState<HyperbolicLabData | null>(null);
   const [happy, setHappy] = useState<HappyCodeMetrics | null>(null);
+  const [geAblation, setGeAblation] = useState<HappyGeAblationMetrics | null>(
+    null,
+  );
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([loadGeometryLab(), loadHyperbolicLab(), loadHappyCodeMetrics()])
-      .then(([g, h, hp]) => {
+    Promise.all([
+      loadGeometryLab(),
+      loadHyperbolicLab(),
+      loadHappyCodeMetrics(),
+      loadHappyGeAblationMetrics().catch(() => null),
+    ])
+      .then(([g, h, hp, ge]) => {
         setGeometry(g);
         setHyperbolic(h);
         setHappy(hp);
+        setGeAblation(ge);
       })
       .catch((e: Error) => setErr(e.message));
   }, []);
@@ -83,7 +93,11 @@ export function GeometryLabToggle() {
         ) : tab === "B" ? (
           <LayerB geometry={geometry} />
         ) : (
-          <LayerC hyperbolic={hyperbolic} happy={happy} />
+          <LayerC
+            hyperbolic={hyperbolic}
+            happy={happy}
+            geAblation={geAblation}
+          />
         )}
       </div>
     </section>
@@ -160,36 +174,37 @@ function LayerB({ geometry }: { geometry: GeometryLabData }) {
                   y1={ty(a.pos[1])}
                   x2={tx(b.pos[0])}
                   y2={ty(b.pos[1])}
-                  stroke="rgba(244,244,245,0.45)"
-                  strokeWidth={1.5}
+                  stroke="rgba(244,244,245,0.35)"
+                  strokeWidth={1.2}
                 />
               );
             })}
             {nodes.map((n) => (
-              <circle key={n.id} cx={tx(n.pos[0])} cy={ty(n.pos[1])} r={5} fill="#5eead4" />
+              <circle
+                key={String(n.id)}
+                cx={tx(n.pos[0])}
+                cy={ty(n.pos[1])}
+                r={3.5}
+                fill="var(--color-accent)"
+              />
             ))}
           </svg>
         </div>
+        <p className="text-[11px] text-fg-subtle">
+          wrap={String(!!wrap)} · curvature summary keys:{" "}
+          {Object.keys(curv ?? {}).slice(0, 4).join(", ")} · bench:{" "}
+          {bench ? "loaded" : "—"}
+        </p>
       </div>
-      <div className="space-y-3">
-        <StatGrid
-          items={[
-            ["mean K interior", fmtNum(curv.mean_K_interior, 3)],
-            ["χ wrap", String(wrap.euler_characteristic_chi)],
-            ["honeycomb χ", String(bench.euler_characteristic_chi)],
-            ["3-edge-colorable", String(g.is_3_edge_colorable)],
-            ["girth", String(g.girth)],
-            ["boundary verts", String(curv.n_boundary)],
-          ]}
-        />
-        <ul className="space-y-1.5 text-xs text-fg-muted">
-          {geometry.rules.map((r) => (
-            <li key={r} className="flex gap-2">
-              <span className="mt-1.5 size-1 shrink-0 rounded-full bg-fg-subtle" />
-              {r}
-            </li>
-          ))}
-        </ul>
+      <div className="space-y-3 text-xs text-fg-muted">
+        <div className="rounded-xl border border-border p-4">
+          <div className="text-sm font-medium text-fg">Layer B rules</div>
+          <ul className="mt-2 list-disc space-y-1 pl-4">
+            {(geometry.rules ?? []).slice(0, 6).map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );
@@ -198,9 +213,11 @@ function LayerB({ geometry }: { geometry: GeometryLabData }) {
 function LayerC({
   hyperbolic,
   happy,
+  geAblation,
 }: {
   hyperbolic: HyperbolicLabData;
   happy: HappyCodeMetrics | null;
+  geAblation: HappyGeAblationMetrics | null;
 }) {
   const inv = hyperbolic.open_patch.invariants;
   const highlight = hyperbolic.closed_surface_highlight;
@@ -211,21 +228,28 @@ function LayerC({
       {happy ? (
         <div className="space-y-6">
           <HappyTelemetryPanel data={happy} />
+          {geAblation ? <HappyGeAblationPanel data={geAblation} /> : null}
           <HappyStressPanel />
           <div className="grid gap-4 lg:grid-cols-2">
-            <PoincareDepth1Visualizer nBoundary={happy.n} kBulk={happy.k} />
+            <HappyLiveDisk nBoundary={happy.n} kBulk={happy.k} />
             <div className="rounded-xl border border-border bg-bg-subtle/40 p-4 text-xs leading-relaxed text-fg-muted">
               <div className="text-sm font-medium text-fg">Live boundary erasure</div>
               <p className="mt-2">
-                Click amber boundary legs on the Poincaré rim to toggle erase. Decoder is
-                the Phase 1 combinatorial greedy isometric push. Manual erase coexists with
-                the matched-k Uniform vs Clustered stress sweep above.
+                Toggle <span className="text-fg">Flat | Iso</span> on the depth-1 HaPPY
+                network. Iso stacks shells (z0 center bulk, z1 outer faces, z2 rim legs)
+                with orbit drag and projected hit-test. Decoder is the Phase 1 combinatorial
+                greedy isometric push — view transforms never touch recovery logic.
               </p>
               <ul className="mt-3 space-y-1">
                 <li className="flex gap-2">
                   <span className="mt-1.5 size-1 shrink-0 rounded-full bg-fg-subtle" />
                   Frozen MC chart/table load from{" "}
                   <span className="mono text-fg">/data/happy_code_metrics.json</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="mt-1.5 size-1 shrink-0 rounded-full bg-fg-subtle" />
+                  Phase C ablation:{" "}
+                  <span className="mono text-fg">/data/happy_ge_ablation_metrics.json</span>
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-1.5 size-1 shrink-0 rounded-full bg-fg-subtle" />
@@ -284,16 +308,6 @@ function LayerC({
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function StatGrid({ items }: { items: Array<[string, string]> }) {
-  return (
-    <div className="grid grid-cols-2 gap-2">
-      {items.map(([label, value]) => (
-        <Stat key={label} label={label} value={value} />
-      ))}
     </div>
   );
 }

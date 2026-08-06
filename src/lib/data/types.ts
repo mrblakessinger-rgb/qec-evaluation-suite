@@ -272,3 +272,49 @@ export type HappyCodeMetrics = {
   };
   notes: string[];
 };
+
+/** Phase C — matched greedy vs GE ablation (public/data/happy_ge_ablation_metrics.json) */
+export type HappyGeAblationPoint = {
+  p_erase: number;
+  n_trials: number;
+  greedy_central: number;
+  greedy_full: number;
+  ge_central: number;
+  ge_full: number;
+  ge_only_wins?: number;
+  ge_only_wins_full?: number;
+  greedy_only_wins_central?: number;
+  greedy_only_wins_full?: number;
+};
+
+export type HappyGeAblationMetrics = {
+  schema_version: number;
+  phase: string;
+  title: string;
+  framing: string;
+  network_depth: number;
+  n: number;
+  k: number;
+  gate_c0: {
+    pass: boolean;
+    p_erase: number;
+    greedy_central: number;
+    greedy_full: number;
+    ge_central: number;
+    ge_full: number;
+  };
+  monte_carlo: {
+    matched_samples: boolean;
+    p_erase_values: number[];
+    n_trials_per_point: number;
+    seed: number;
+    elapsed_sec: number;
+    points: HappyGeAblationPoint[];
+  };
+  dominance?: {
+    ge_rates_dominate_or_tie_greedy: boolean;
+    greedy_only_wins_observed: boolean;
+    note: string;
+  };
+  notes?: string[];
+};
