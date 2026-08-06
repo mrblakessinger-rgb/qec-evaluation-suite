@@ -1,0 +1,29 @@
+RESTORE / SYNC notes — diagnostic telemetry only
+================================================
+Refreshed from locked engine entrypoints (no hand-typed rates).
+No Path A/B decoder rewrites. No Layer C science changes beyond re-export.
+
+Commands run (repo root, PYTHONPATH=.):
+  python -m qec_engine.layer_a_smoke
+  python -m qec_engine.happy_network
+  python -m qec_engine.happy_depth
+  python -m qec_engine.ge_erasure
+  python -m qec_engine.repo_rollup
+
+Artifacts refreshed / present under public/data/:
+  layer_a_surface_smoke.json       — dem_graphlike=true; diagnostic_smoke_only
+  layer_a_floquet_smoke.json       — Path E + addon honesty (measured DEM/matcher stats)
+  layer_a_audit_summary.json       — 7-point + Path E summary
+  happy_code_metrics.json          — depth-1 greedy (Gate P1 + MC seed=42)
+  happy_code_metrics_depth2.json   — depth-2 capped MC (default remains depth-1)
+  happy_code_metrics_index.json    — default_depth=1
+  happy_ge_ablation_depth1.json    — status PASS_RATES (matched greedy vs GE)
+  repository_telemetry_index.json  — rollup; asymptotic_threshold_eligible=false
+
+Also present (not re-run this pass; frozen comparative baselines):
+  surface_baseline_metrics.json
+  floquet_vs_surface_metrics.json
+  geometry_lab_metrics.json
+  hyperbolic_lab_metrics.json
+
+Missing / fabricated: none. All required restore slots were implemented and re-exported.

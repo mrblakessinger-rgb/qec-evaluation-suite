@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "phase": "B",
+  "title": "HaPPY depth-2 pure {5,4} greedy recovery",
+  "framing": "Tensor-network model of bulk-boundary encoding with greedy recovery (HaPPY).",
+  "prohibitions": [
+    "Do not claim simulation of physical AdS/CFT holographic spacetime in hardware.",
+    "Do not claim a 50% asymptotic erasure threshold for pure-pentagon HaPPY (literature: pure pentagon networks have no asymptotic threshold; rates are empirical)."
+  ],
+  "decoder": {
+    "name": "greedy_isometric_push",
+    "cell_resolve_rule": ">=3 of 6 legs known => resolve and push all legs known",
+    "contraction_bootstrap": "internal edge known when both sides have >=2 other known legs",
+    "wire_identification": "contracted leg ends share a wire; know one => know both"
+  },
+  "network_depth": 2,
+  "topology": {
+    "network": "pure_{5,4}_depth2_HaPPY",
+    "network_depth": 2,
+    "n_faces": 16,
+    "n_internal_edges": 30,
+    "total_spatial_leg_ends": 80,
+    "contracted_leg_ends": 60,
+    "n_physical_boundary": 20,
+    "k_bulk_logicals": 16,
+    "central_face": 0,
+    "computed_not_hardcoded": true,
+    "face_depth_hist": {
+      "0": 1,
+      "1": 5,
+      "2": 10
+    }
+  },
+  "n": 20,
+  "k": 16,
+  "gate_p0": {
+    "pass": true,
+    "p_erase": 0.0,
+    "central_bulk_recovery_rate": 1.0,
+    "full_multibulk_recovery_rate": 1.0
+  },
+  "monte_carlo": {
+    "p_erase_values": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "n_trials_per_point": 400,
+    "seed": 42,
+    "elapsed_sec": 0.25649307999992743,
+    "trial_cap": 400,
+    "points": [
+      {
+        "p_erase": 0.0,
+        "n_trials": 400,
+        "central_bulk_recovery_rate": 1.0,
+        "full_multibulk_recovery_rate": 1.0,
+        "central_successes": 400,
+        "full_successes": 400
+      },
+      {
+        "p_erase": 0.1,
+        "n_trials": 400,
+        "central_bulk_recovery_rate": 0.9975,
+        "full_multibulk_recovery_rate": 0.9975,
+        "central_successes": 399,
+        "full_successes": 399
+      },
+      {
+        "p_erase": 0.2,
+        "n_trials": 400,
+        "central_bulk_recovery_rate": 0.8625,
+        "full_multibulk_recovery_rate": 0.86,
+        "central_successes": 345,
+        "full_successes": 344
+      },
+      {
+        "p_erase": 0.3,
+        "n_trials": 400,
+        "central_bulk_recovery_rate": 0.62,
+        "full_multibulk_recovery_rate": 0.61,
+        "central_successes": 248,
+        "full_successes": 244
+      },
+      {
+        "p_erase": 0.4,
+        "n_trials": 400,
+        "central_bulk_recovery_rate": 0.2625,
+        "full_multibulk_recovery_rate": 0.26,
+        "central_successes": 105,
+        "full_successes": 104
+      },
+      {
+        "p_erase": 0.5,
+        "n_trials": 400,
+        "central_bulk_recovery_rate": 0.085,
+        "full_multibulk_recovery_rate": 0.0825,
+        "central_successes": 34,
+        "full_successes": 33
+      }
+    ]
+  },
+  "notes": [
+    "n and k computed from depth-2 graph.",
+    "Rates are finite-size empirical greedy success probabilities, not thresholds.",
+    "Depth-1 remains the default / locked baseline; depth-2 is opt-in secondary.",
+    "Depth-2 is a finite pure {5,4}-style outer ring patch (not a closed manifold)."
+  ],
+  "safety": {
+    "max_faces": 40,
+    "max_n": 80,
+    "max_depth2_trials": 400,
+    "max_mc_wall_sec": 30.0
+  }
+}

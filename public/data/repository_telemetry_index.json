@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "title": "Repository telemetry index (diagnostic aggregate)",
+  "generated_at": "2026-08-06T01:44:39.944025+00:00",
+  "reliability_status": "diagnostic_aggregate_only",
+  "asymptotic_threshold_eligible": false,
+  "rollup_mode": "read_only",
+  "notes": [
+    "Read-only aggregate of existing public/data telemetry; rates not recomputed.",
+    "Finite-size / diagnostic exports only \u2014 not certified production p_logical.",
+    "No asymptotic erasure or QEC threshold claims.",
+    "Surface is the clean MWPM baseline (dem_graphlike); Floquet is honesty-labeled non-graphlike."
+  ],
+  "data_root": "public/data",
+  "artifacts": {
+    "happy_code_metrics": {
+      "path": "public/data/happy_code_metrics.json",
+      "status": "present"
+    },
+    "happy_code_metrics_depth2": {
+      "path": "public/data/happy_code_metrics_depth2.json",
+      "status": "present"
+    },
+    "happy_code_metrics_index": {
+      "path": "public/data/happy_code_metrics_index.json",
+      "status": "present"
+    },
+    "happy_ge_ablation_depth1": {
+      "path": "public/data/happy_ge_ablation_depth1.json",
+      "status": "present"
+    },
+    "layer_a_surface_smoke": {
+      "path": "public/data/layer_a_surface_smoke.json",
+      "status": "present"
+    },
+    "layer_a_floquet_smoke": {
+      "path": "public/data/layer_a_floquet_smoke.json",
+      "status": "present"
+    },
+    "layer_a_audit_summary": {
+      "path": "public/data/layer_a_audit_summary.json",
+      "status": "present"
+    },
+    "surface_baseline_metrics": {
+      "path": "public/data/surface_baseline_metrics.json",
+      "status": "present"
+    },
+    "floquet_vs_surface_metrics": {
+      "path": "public/data/floquet_vs_surface_metrics.json",
+      "status": "present"
+    },
+    "geometry_lab_metrics": {
+      "path": "public/data/geometry_lab_metrics.json",
+      "status": "present"
+    },
+    "hyperbolic_lab_metrics": {
+      "path": "public/data/hyperbolic_lab_metrics.json",
+      "status": "present"
+    }
+  },
+  "artifacts_present": [
+    "floquet_vs_surface_metrics",
+    "geometry_lab_metrics",
+    "happy_code_metrics",
+    "happy_code_metrics_depth2",
+    "happy_code_metrics_index",
+    "happy_ge_ablation_depth1",
+    "hyperbolic_lab_metrics",
+    "layer_a_audit_summary",
+    "layer_a_floquet_smoke",
+    "layer_a_surface_smoke",
+    "surface_baseline_metrics"
+  ],
+  "artifacts_missing": [],
+  "artifacts_error": [],
+  "layers": {
+    "layer_c_happy": {
+      "status": "present",
+      "paths": {
+        "depth1": "public/data/happy_code_metrics.json",
+        "depth2": "public/data/happy_code_metrics_depth2.json",
+        "index": "public/data/happy_code_metrics_index.json",
+        "ge_ablation_depth1": "public/data/happy_ge_ablation_depth1.json"
+      },
+      "slot_status": {
+        "happy_code_metrics": "present",
+        "happy_code_metrics_depth2": "present",
+        "happy_code_metrics_index": "present",
+        "happy_ge_ablation_depth1": "present"
+      },
+      "network_depth_default": 1,
+      "depth1": {
+        "n": 10,
+        "k": 6,
+        "network_depth": 1
+      },
+      "depth2": {
+        "n": 20,
+        "k": 16,
+        "network_depth": 2
+      },
+      "ge_ablation_status": "PASS_RATES",
+      "ge_ablation_phase": "C",
+      "framing": "Tensor-network model of bulk-boundary encoding with greedy recovery (HaPPY)."
+    },
+    "layer_a_surface": {
+      "status": "present",
+      "path": "public/data/layer_a_surface_smoke.json",
+      "dem_graphlike": true,
+      "dem_decompose_mode": "strict",
+      "reliability_status": "diagnostic_smoke_only",
+      "asymptotic_threshold_eligible": false,
+      "hyperedge_component_fraction": 0.0,
+      "export_status": "PASS"
+    },
+    "layer_a_floquet": {
+      "status": "present",
+      "path": "public/data/layer_a_floquet_smoke.json",
+      "dem_graphlike": false,
+      "dem_decompose_mode": "ignore_decomposition_failures",
+      "hyperedge_component_fraction": 0.5747126436781609,
+      "graphlike_component_fraction": 0.42528735632183906,
+      "max_hyperedge_degree": 10,
+      "hyperedge_degree_min": 5,
+      "hyperedge_degree_peak": 5,
+      "hyperedge_degrees_seen": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "matcher_abort_rate": 0.07,
+      "matcher_abort_p_physical": 0.001,
+      "matcher_abort_total_shots": 500,
+      "matcher_abort_seed": 42,
+      "p_logical_note": "May mix true logical failures and hyperedge-induced matching aborts; not a pure MWPM logical error rate.",
+      "mwpm_baseline": "surface",
+      "reliability_status": "diagnostic_smoke_only",
+      "asymptotic_threshold_eligible": false,
+      "honesty_fields_present": true,
+      "honesty_fields_missing": [],
+      "export_status": "PASS"
+    },
+    "layer_a_audit_summary": {
+      "status": "present",
+      "path": "public/data/layer_a_audit_summary.json",
+      "overall": "PASS"
+    }
+  },
+  "validation": {
+    "core_artifacts_present": true,
+    "required_minimum": {
+      "layer_a_surface_smoke": true,
+      "layer_a_floquet_smoke": true,
+      "happy_or_ge": true
+    },
+    "floquet_honesty_fields_present": true,
+    "surface_dem_graphlike": true,
+    "floquet_dem_graphlike_false": true,
+    "asymptotic_threshold_eligible_violations": [],
+    "no_true_threshold_claims": true,
+    "pass": true
+  }
+}

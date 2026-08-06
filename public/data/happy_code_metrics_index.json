@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "framing": "Tensor-network model of bulk-boundary encoding with greedy recovery (HaPPY).",
+  "default_depth": 1,
+  "depths": {
+    "1": {
+      "path": "/workspace/public/data/happy_code_metrics.json",
+      "network_depth": 1,
+      "n": 10,
+      "k": 6,
+      "gate_ok": true
+    },
+    "2": {
+      "path": "/workspace/public/data/happy_code_metrics_depth2.json",
+      "network_depth": 2,
+      "n": 20,
+      "k": 16,
+      "gate_ok": true
+    }
+  }
+}

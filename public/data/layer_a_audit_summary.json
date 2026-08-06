@@ -1,0 +1,167 @@
+{
+  "1_dem_surface": {
+    "pass": true,
+    "detail": "detectors=72 errors=1256"
+  },
+  "2_nonempty_surface": {
+    "pass": true,
+    "detail": "num_detectors=72"
+  },
+  "3_observables_surface": {
+    "pass": true,
+    "detail": "num_observables=1"
+  },
+  "4_matcher_surface": {
+    "pass": true,
+    "detail": "matching_detectors=72"
+  },
+  "1_dem_floquet": {
+    "pass": true,
+    "detail": "detectors=25 errors=203"
+  },
+  "2_nonempty_floquet": {
+    "pass": true,
+    "detail": "num_detectors=25"
+  },
+  "3_observables_floquet": {
+    "pass": true,
+    "detail": "num_observables=2"
+  },
+  "4_matcher_floquet": {
+    "pass": true,
+    "detail": "matching_detectors=25"
+  },
+  "5_distance_trend_surface": {
+    "pass": true,
+    "detail": "d3_pL=0.0040 d5_pL=0.0000"
+  },
+  "6_floquet_schedule": {
+    "pass": true,
+    "detail": "schedule=period_3_RGB_MPP_XX_YY_ZZ; detectors=stim.Circuit.missing_detectors (period-3 gauge products)"
+  },
+  "7_schema_uniformity": {
+    "pass": true,
+    "detail": "required=['code_family', 'distance', 'rounds', 'p_physical', 'shots', 'decoder', 'p_logical', 'num_detectors']; surface_ok=True; floquet_ok=True",
+    "surface_keys": [
+      "code_family",
+      "code_type",
+      "decoder",
+      "dem_graphlike",
+      "distance",
+      "engine",
+      "family",
+      "latency_us_per_shot",
+      "mwpm_baseline",
+      "noise_model",
+      "num_detectors",
+      "num_observables",
+      "p_logical",
+      "p_logical_ci95_high",
+      "p_logical_ci95_low",
+      "p_physical",
+      "rounds",
+      "seed",
+      "shots",
+      "suppression_ratio_R",
+      "total_errors",
+      "zero_errors_detected"
+    ],
+    "floquet_keys": [
+      "code_family",
+      "code_type",
+      "data_height",
+      "data_width",
+      "decoder",
+      "dem_graphlike",
+      "distance",
+      "engine",
+      "family",
+      "graphlike_distance",
+      "latency_us_per_shot",
+      "layout_unit",
+      "mwpm_baseline",
+      "noise_model",
+      "num_detectors",
+      "num_observables",
+      "obs",
+      "p_logical",
+      "p_logical_ci95_high",
+      "p_logical_ci95_low",
+      "p_logical_note",
+      "p_physical",
+      "rounds",
+      "schedule",
+      "seed",
+      "shots",
+      "source",
+      "style",
+      "suppression_ratio_R",
+      "total_errors",
+      "zero_errors_detected"
+    ]
+  },
+  "path_e_floquet_honesty": {
+    "pass": true,
+    "detail": "dem_graphlike=False hyper_frac=0.5747 abort_rate=0.0700 max_hyper_deg=10 threshold_eligible=False reliability=diagnostic_smoke_only",
+    "dem_graphlike": false,
+    "dem_decompose_mode": "ignore_decomposition_failures",
+    "strict_decompose_ok": false,
+    "mwpm_baseline": "surface",
+    "p_logical_note": "May mix true logical failures and hyperedge-induced matching aborts; not a pure MWPM logical error rate.",
+    "asymptotic_threshold_eligible": false,
+    "reliability_status": "diagnostic_smoke_only",
+    "honesty_distance": 3,
+    "honesty_rounds": 9,
+    "honesty_p_physical": 0.001,
+    "total_components": 261,
+    "graphlike_components": 111,
+    "hyperedge_components": 150,
+    "graphlike_component_fraction": 0.42528735632183906,
+    "hyperedge_component_fraction": 0.5747126436781609,
+    "degree_histogram": {
+      "1": 37,
+      "2": 74,
+      "5": 38,
+      "6": 25,
+      "7": 36,
+      "8": 31,
+      "9": 16,
+      "10": 4
+    },
+    "max_hyperedge_degree": 10,
+    "hyperedge_degree_min": 5,
+    "hyperedge_degree_peak": 5,
+    "hyperedge_degrees_seen": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "matcher_abort_rate": 0.07,
+    "matcher_abort_shots": 35,
+    "matcher_abort_total_shots": 500,
+    "matcher_abort_seed": 42,
+    "matcher_abort_p_physical": 0.001
+  },
+  "path_e_surface_honesty": {
+    "pass": true,
+    "detail": "dem_graphlike=True hyper_frac=0.0 threshold_eligible=False reliability=diagnostic_smoke_only",
+    "dem_graphlike": true,
+    "dem_decompose_mode": "strict",
+    "hyperedge_component_fraction": 0.0,
+    "graphlike_component_fraction": 1.0,
+    "max_hyperedge_degree": 0,
+    "hyperedge_degrees_seen": [],
+    "mwpm_baseline": "surface",
+    "asymptotic_threshold_eligible": false,
+    "reliability_status": "diagnostic_smoke_only"
+  },
+  "exports": {
+    "surface": "/workspace/public/data/layer_a_surface_smoke.json",
+    "floquet": "/workspace/public/data/layer_a_floquet_smoke.json"
+  },
+  "overall": "PASS",
+  "generated_at": "2026-08-06T01:43:11.524230+00:00"
+}
