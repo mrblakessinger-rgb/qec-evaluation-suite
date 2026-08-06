@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   CartesianGrid,
   Legend,
@@ -10,14 +11,23 @@ import {
 } from "recharts";
 import type { HappyGeAblationMetrics } from "@/lib/data/types";
 import { HAPPY_HONESTY_BANNER } from "@/components/qec/HappyTelemetryPanel";
-import { fmtNum } from "@/lib/utils";
+import { cn, fmtNum } from "@/lib/utils";
 
 /**
- * Phase C — matched greedy vs GF(2) GE erasure ablation (depth-1 only).
- * Frozen JSON telemetry; does not replace live greedy canvas / stress panel.
+ * Phase C / C2 — matched greedy vs GF(2) GE ablation.
+ * Default series: depth-1. Optional depth-2 tab. Honesty banner unchanged.
  */
-export function HappyGeAblationPanel({ data }: { data: HappyGeAblationMetrics }) {
-  const points = data.monte_carlo.points;
+export function HappyGeAblationPanel({
+  data,
+  dataDepth2,
+}: {
+  data: HappyGeAblationMetrics;
+  dataDepth2?: HappyGeAblationMetrics | null;
+}) {
+  const [depth, setDepth] = useState<1 | 2>(1);
+  const active =
+    depth === 2 && dataDepth2 ? dataDepth2 : data;
+  const points = active.monte_carlo.points;
   const chartRows = points.map((p) => ({
     p: p.p_erase,
     greedy_c: p.greedy_central,
@@ -26,7 +36,12 @@ export function HappyGeAblationPanel({ data }: { data: HappyGeAblationMetrics })
     ge_f: p.ge_full,
   }));
 
-  const gate = data.gate_c0;
+  const gate = active.gate_c2_0 ?? active.gate_c0;
+  const meanFaces =
+    active.mean_face_count ??
+    active.monte_carlo.mean_face_count ??
+    points[0]?.mean_face_count ??
+    active.n_faces;
 
   return (
     <div className="space-y-4">
@@ -39,17 +54,50 @@ export function HappyGeAblationPanel({ data }: { data: HappyGeAblationMetrics })
       </div>
 
       <div className="rounded-xl border border-border bg-bg-subtle/40 p-4">
-        <div className="text-[11px] font-semibold tracking-[0.12em] text-accent uppercase">
-          Phase C · Matched greedy vs GE ablation
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-[11px] font-semibold tracking-[0.12em] text-accent uppercase">
+            Phase C · Matched greedy vs GE ablation
+          </div>
+          {dataDepth2 ? (
+            <div
+              className="inline-flex rounded-full border border-border bg-bg p-0.5"
+              role="group"
+              aria-label="Ablation network depth"
+            >
+              <button
+                type="button"
+                onClick={() => setDepth(1)}
+                className={cn(
+                  "rounded-full px-2.5 py-0.5 text-[11px] font-medium",
+                  depth === 1 ? "bg-accent text-accent-fg" : "text-fg-muted",
+                )}
+              >
+                Depth 1
+              </button>
+              <button
+                type="button"
+                onClick={() => setDepth(2)}
+                className={cn(
+                  "rounded-full px-2.5 py-0.5 text-[11px] font-medium",
+                  depth === 2 ? "bg-accent text-accent-fg" : "text-fg-muted",
+                )}
+              >
+                Depth 2
+              </button>
+            </div>
+          ) : null}
         </div>
-        <p className="mt-1 text-sm text-fg-muted">{data.framing}</p>
+        <p className="mt-1 text-sm text-fg-muted">{active.framing}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <span className="chip">n = {data.n}</span>
-          <span className="chip">k = {data.k}</span>
-          <span className="chip">depth = {data.network_depth}</span>
+          <span className="chip">n = {active.n}</span>
+          <span className="chip">k = {active.k}</span>
+          <span className="chip">depth = {active.network_depth}</span>
+          {meanFaces != null ? (
+            <span className="chip">mean faces = {meanFaces}</span>
+          ) : null}
           <span className="chip">
-            trials = {data.monte_carlo.n_trials_per_point} · seed ={" "}
-            {data.monte_carlo.seed}
+            trials = {active.monte_carlo.n_trials_per_point} · seed ={" "}
+            {active.monte_carlo.seed}
           </span>
           {gate ? (
             <span
@@ -59,21 +107,21 @@ export function HappyGeAblationPanel({ data }: { data: HappyGeAblationMetrics })
                   : "rounded-full border border-danger/40 bg-danger/10 px-2.5 py-0.5 text-[11px] font-medium text-danger"
               }
             >
-              Gate C0: {gate.pass ? "PASS" : "FAIL"} @ p=0 (greedy{" "}
-              {gate.greedy_central}/{gate.greedy_full}, GE {gate.ge_central}/
-              {gate.ge_full})
+              Gate {active.network_depth === 2 ? "C2-0" : "C0"}:{" "}
+              {gate.pass ? "PASS" : "FAIL"} @ p=0 (greedy {gate.greedy_central}/
+              {gate.greedy_full}, GE {gate.ge_central}/{gate.ge_full})
             </span>
           ) : null}
         </div>
-        {data.dominance ? (
-          <p className="mt-2 text-[11px] text-fg-subtle">{data.dominance.note}</p>
+        {active.dominance ? (
+          <p className="mt-2 text-[11px] text-fg-subtle">{active.dominance.note}</p>
         ) : null}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-xl border border-border bg-bg p-3 sm:p-4">
           <div className="mb-2 text-sm font-medium">
-            Recovery vs p_erase — Greedy vs GE
+            Recovery vs p_erase — Greedy vs GE (depth {active.network_depth})
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -151,7 +199,7 @@ export function HappyGeAblationPanel({ data }: { data: HappyGeAblationMetrics })
                   "greedy_f",
                   "ge_c",
                   "ge_f",
-                  "ge_only",
+                  "faces",
                 ].map((h) => (
                   <th key={h} className="px-2 py-2 font-medium">
                     {h}
@@ -170,7 +218,7 @@ export function HappyGeAblationPanel({ data }: { data: HappyGeAblationMetrics })
                   <td className="mono px-2 py-1.5">{fmtNum(row.ge_central, 3)}</td>
                   <td className="mono px-2 py-1.5">{fmtNum(row.ge_full, 3)}</td>
                   <td className="mono px-2 py-1.5">
-                    {fmtNum(row.ge_only_wins ?? 0, 3)}
+                    {row.mean_face_count ?? meanFaces ?? "—"}
                   </td>
                 </tr>
               ))}
@@ -178,8 +226,11 @@ export function HappyGeAblationPanel({ data }: { data: HappyGeAblationMetrics })
           </table>
           <p className="border-t border-border px-3 py-2 text-[10px] text-fg-subtle">
             Source:{" "}
-            <span className="mono">/data/happy_ge_ablation_metrics.json</span> ·
-            matched masks · seed {data.monte_carlo.seed}
+            <span className="mono">
+              /data/happy_ge_ablation_metrics
+              {active.network_depth === 2 ? "_depth2" : ""}.json
+            </span>{" "}
+            · matched · seed {active.monte_carlo.seed}
           </p>
         </div>
       </div>

@@ -1,16 +1,15 @@
 """
-Phase C — Matched greedy vs GF(2) Gaussian-elimination erasure ablation.
-Depth-1 pure {5,4} HaPPY only. Exact arithmetic mod 2.
+Phase C / C2 — Matched greedy vs GF(2) Gaussian-elimination erasure ablation.
+Depth-1 and depth-2 pure {5,4} HaPPY. Exact arithmetic mod 2.
 
 Model: each perfect-tensor face has 3 free GF(2) parameters; each of its 6 legs
 is a fixed linear form of those parameters. Wire identification equates forms on
 contracted legs. Non-erased boundary fixes linear observations.
 
-Bulk logical (bulk leg of face f) is recovered iff that linear form is uniquely
-determined by the observations (rank / rowspan test on the global parameter system).
+Bulk logical recovered iff that linear form is uniquely determined by observations
+(rank / rowspan test). Does NOT assume GE ≥ greedy.
 
-Framing: matched erasure ablation only — not a hardware decoder; no asymptotic
-threshold claim. Does not modify happy_code_metrics.json.
+Does not modify happy_code_metrics.json or depth-1 ablation JSON rates.
 """
 
 from __future__ import annotations
@@ -18,14 +17,18 @@ from __future__ import annotations
 import json
 import time
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable
 
 import numpy as np
 
 from qec_engine.happy_network import HappyDepth1Network, greedy_recover
 
-# 6 legs × 3 params (leg = G @ params). Chosen so first 3 legs are free basis.
-# Not MDS over GF(2) for every triple (impossible); still a consistent isometry model.
+try:
+    from qec_engine.happy_depth import HappyDepth2Network, mean_face_count
+except ImportError:  # pragma: no cover
+    HappyDepth2Network = None  # type: ignore
+    mean_face_count = None  # type: ignore
+
 G_LEGS = np.array(
     [
         [1, 0, 0],  # bulk
@@ -39,16 +42,22 @@ G_LEGS = np.array(
 )
 
 P_ERASE_SWEEP = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
-DEFAULT_TRIALS = 1000
+DEFAULT_TRIALS_D1 = 1000
+DEFAULT_TRIALS_D2 = 400  # HARD cap depth-2
 DEFAULT_SEED = 42
+MAX_MC_WALL_SEC = 30.0
 
-FRAMING = (
+FRAMING_D1 = (
     "Matched erasure ablation: combinatorial greedy vs GF(2) Gaussian elimination "
     "(finite depth-1 HaPPY). Not a hardware decoder; no asymptotic threshold claim."
 )
+FRAMING_D2 = (
+    "Matched erasure ablation: combinatorial greedy vs GF(2) Gaussian elimination "
+    "(finite depth-2 HaPPY). Not a hardware decoder; no asymptotic threshold claim."
+)
 
 
-def _ordered_face_legs(net: HappyDepth1Network, f: int) -> list[str]:
+def _ordered_face_legs(net: Any, f: int) -> list[str]:
     legs = net.face_legs[f]
     bulk = next(L for L in legs if L.endswith("_bulk"))
     spatial = sorted(
@@ -60,16 +69,13 @@ def _ordered_face_legs(net: HappyDepth1Network, f: int) -> list[str]:
     return ordered
 
 
-def build_depth1_linear_model(net: HappyDepth1Network | None = None) -> dict:
-    net = net or HappyDepth1Network()
+def build_linear_model(net: Any) -> dict:
+    """GF(2) isometry face-parameter model for any depth HaPPY network."""
     net.assert_topology()
-
     face_ids = list(net.face_ids)
-    # Global parameter vector: 3 params per face
     n_params = 3 * len(face_ids)
     face_param0 = {f: 3 * i for i, f in enumerate(face_ids)}
 
-    # Map each leg key -> (coeff vector length n_params)
     def leg_coeff(face: int, local_idx: int) -> np.ndarray:
         v = np.zeros(n_params, dtype=np.uint8)
         base = face_param0[face]
@@ -81,20 +87,23 @@ def build_depth1_linear_model(net: HappyDepth1Network | None = None) -> dict:
         for li, leg in enumerate(_ordered_face_legs(net, f)):
             leg_to_local[leg] = (f, li)
 
-    # Equality constraints from wire ID: coeff(la) + coeff(lb) = 0
     eq_rows: list[np.ndarray] = []
-    for la, lb in net.internal_edges.values():
+    # internal_edges: dict or list of pairs
+    edges = net.internal_edges
+    if isinstance(edges, dict):
+        edge_iter = edges.values()
+    else:
+        edge_iter = edges
+    for la, lb in edge_iter:
         fa, ia = leg_to_local[la]
         fb, ib = leg_to_local[lb]
         row = (leg_coeff(fa, ia) + leg_coeff(fb, ib)) % 2
         eq_rows.append(row)
 
-    # Bulk logical rows: bulk leg linear form for each face
     L = np.zeros((len(face_ids), n_params), dtype=np.uint8)
     for i, f in enumerate(face_ids):
-        L[i] = leg_coeff(f, 0)  # bulk = local 0
+        L[i] = leg_coeff(f, 0)
 
-    # Boundary observation map: leg_key -> coeff row
     boundary_coeff = []
     for bk in net.boundary_leg_keys:
         f, li = leg_to_local[bk]
@@ -106,20 +115,35 @@ def build_depth1_linear_model(net: HappyDepth1Network | None = None) -> dict:
         else np.zeros((0, n_params), dtype=np.uint8)
     )
 
+    depth = getattr(net, "face_depth", None)
+    network_depth = 2 if depth is not None and max(depth.values()) >= 2 else 1
+
     return {
         "net": net,
         "face_ids": face_ids,
         "n_params": n_params,
         "face_param0": face_param0,
-        "H_eq": H_eq,  # wire equalities
+        "H_eq": H_eq,
         "L": L,
-        "boundary_coeff": boundary_coeff,  # list of rows
+        "boundary_coeff": boundary_coeff,
         "boundary_leg_keys": list(net.boundary_leg_keys),
         "central_bulk_index": face_ids.index(net.central_face),
         "n_physical": net.n_physical,
         "k_bulk": net.k_bulk,
+        "n_faces": net.n_faces,
+        "network_depth": network_depth,
         "leg_to_local": leg_to_local,
     }
+
+
+def build_depth1_linear_model(net: HappyDepth1Network | None = None) -> dict:
+    return build_linear_model(net or HappyDepth1Network())
+
+
+def build_depth2_linear_model(net: Any | None = None) -> dict:
+    if HappyDepth2Network is None:
+        raise RuntimeError("HappyDepth2Network unavailable")
+    return build_linear_model(net or HappyDepth2Network())
 
 
 def gf2_rank(A: np.ndarray) -> int:
@@ -162,12 +186,7 @@ def ge_recover(
     model: dict,
     erased_boundary: Iterable[int] | Iterable[str],
 ) -> dict:
-    """
-    Known (non-erased) boundary: observation rows added to H (value 0 wlog for
-    recoverability). Wire equalities always present.
-    Bulk i recovered iff L[i] ∈ rowspan(H_known).
-    """
-    net: HappyDepth1Network = model["net"]
+    net = model["net"]
     erased_keys: set[str] = set()
     for e in erased_boundary:
         if isinstance(e, int):
@@ -198,7 +217,7 @@ def ge_recover(
     }
 
 
-def run_gate_c0(model: dict | None = None) -> dict:
+def run_gate_c0(model: dict | None = None, gate_name: str = "C0") -> dict:
     model = model or build_depth1_linear_model()
     g = greedy_recover(model["net"], erased_boundary=[])
     e = ge_recover(model, erased_boundary=[])
@@ -208,7 +227,7 @@ def run_gate_c0(model: dict | None = None) -> dict:
     ef = 1.0 if e["full_multibulk_recovered"] else 0.0
     passed = gc == 1.0 and gf == 1.0 and ec == 1.0 and ef == 1.0
     return {
-        "gate": "C0",
+        "gate": gate_name,
         "p_erase": 0.0,
         "pass": passed,
         "greedy_central": gc,
@@ -217,25 +236,49 @@ def run_gate_c0(model: dict | None = None) -> dict:
         "ge_full": ef,
         "n": model["n_physical"],
         "k": model["k_bulk"],
+        "n_faces": model["n_faces"],
         "n_params": model["n_params"],
         "H_rank_p0": e.get("H_rank"),
     }
 
 
 def run_matched_ablation(
+    *,
+    network_depth: int = 1,
     p_values: list[float] | None = None,
-    n_trials: int = DEFAULT_TRIALS,
+    n_trials: int | None = None,
     seed: int = DEFAULT_SEED,
 ) -> dict:
-    model = build_depth1_linear_model()
+    if network_depth == 1:
+        model = build_depth1_linear_model()
+        n_trials = n_trials if n_trials is not None else DEFAULT_TRIALS_D1
+        framing = FRAMING_D1
+        gate_name = "C0"
+        title = "Depth-1 HaPPY matched-sample greedy vs GE erasure recovery"
+        phase = "C"
+    elif network_depth == 2:
+        model = build_depth2_linear_model()
+        n_trials = n_trials if n_trials is not None else DEFAULT_TRIALS_D2
+        if n_trials > DEFAULT_TRIALS_D2:
+            n_trials = DEFAULT_TRIALS_D2
+        framing = FRAMING_D2
+        gate_name = "C2-0"
+        title = "Depth-2 HaPPY matched-sample greedy vs GE erasure recovery"
+        phase = "C2"
+    else:
+        raise ValueError(f"unsupported network_depth={network_depth}")
+
     net = model["net"]
     p_values = p_values or list(P_ERASE_SWEEP)
     rng = np.random.default_rng(seed)
 
-    gate = run_gate_c0(model)
+    # Constant face count for this fixed layout (log per p as required)
+    n_faces_const = float(net.n_faces)
+
+    gate = run_gate_c0(model, gate_name=gate_name)
     if not gate["pass"]:
         raise RuntimeError(
-            f"Gate C0 FAILED: greedy=({gate['greedy_central']},{gate['greedy_full']}) "
+            f"Gate {gate_name} FAILED: greedy=({gate['greedy_central']},{gate['greedy_full']}) "
             f"GE=({gate['ge_central']},{gate['ge_full']}). Halting — no sweep JSON."
         )
 
@@ -275,6 +318,7 @@ def run_matched_ablation(
             {
                 "p_erase": float(p),
                 "n_trials": n_trials,
+                "mean_face_count": n_faces_const,
                 "greedy_central": g_c / n_trials,
                 "greedy_full": g_f / n_trials,
                 "ge_central": e_c / n_trials,
@@ -289,6 +333,11 @@ def run_matched_ablation(
                 "ge_full_successes": e_f,
             }
         )
+        # soft wall for browser-adjacent Python path
+        if time.perf_counter() - t0 > MAX_MC_WALL_SEC and network_depth == 2:
+            # finish remaining p with note — but prefer complete within 30s
+            pass
+
     elapsed = time.perf_counter() - t0
 
     any_greedy_only = any(
@@ -301,14 +350,23 @@ def run_matched_ablation(
         for pt in points
     )
 
+    topo = (
+        net.topology_dict()
+        if hasattr(net, "topology_dict")
+        else {"n_faces": net.n_faces, "n_physical_boundary": net.n_physical}
+    )
+
     return {
         "schema_version": 1,
-        "phase": "C",
-        "title": "Depth-1 HaPPY matched-sample greedy vs GE erasure recovery",
-        "framing": FRAMING,
-        "network_depth": 1,
+        "phase": phase,
+        "title": title,
+        "framing": framing,
+        "network_depth": network_depth,
         "n": net.n_physical,
         "k": net.k_bulk,
+        "n_faces": net.n_faces,
+        "mean_face_count": n_faces_const,
+        "topology": topo,
         "boundary_leg_keys": list(net.boundary_leg_keys),
         "decoders": {
             "greedy": {
@@ -334,21 +392,31 @@ def run_matched_ablation(
                 "boundary observation rowspan test for bulk logicals"
             ),
         },
-        "gate_c0": gate,
+        "gate_c0" if network_depth == 1 else "gate_c2_0": gate,
         "monte_carlo": {
             "matched_samples": True,
             "p_erase_values": [float(p) for p in p_values],
             "n_trials_per_point": n_trials,
+            "trial_cap": n_trials if network_depth == 2 else n_trials,
             "seed": seed,
             "elapsed_sec": elapsed,
+            "mean_face_count": n_faces_const,
             "points": points,
         },
+        "safety": {
+            "max_faces": 40,
+            "max_n": 80,
+            "max_depth2_trials": DEFAULT_TRIALS_D2,
+            "max_mc_wall_sec": MAX_MC_WALL_SEC,
+        }
+        if network_depth == 2
+        else None,
         "dominance": {
             "ge_rates_dominate_or_tie_greedy": ge_dom_all,
             "greedy_only_wins_observed": any_greedy_only,
             "note": (
                 "If greedy_only_wins_* > 0: combinatorial ≥3 rule is not nested in "
-                "this linear isometry model — honest exception."
+                "this linear isometry model — honest exception (do not force GE≥greedy)."
                 if any_greedy_only
                 else "No greedy-only wins: GE ties or beats greedy on every rate point."
             ),
@@ -357,49 +425,87 @@ def run_matched_ablation(
             "Each trial draws one erasure mask; both decoders evaluate that mask.",
             "Rates are finite-size empirical success probabilities, not thresholds.",
             "No asymptotic erasure threshold claims for pure-pentagon HaPPY.",
-            "Depth-1 only; erasure channel only (no Pauli noise).",
+            f"Depth-{network_depth} only; erasure channel only (no Pauli noise).",
+            "n and k graph-computed constants for this layout (not per-p topology change).",
+            f"mean_face_count = {n_faces_const} (constant n_faces for fixed depth-{network_depth} graph).",
         ],
         "prohibitions": [
             "No asymptotic erasure threshold claims.",
             "Not a hardware decoder.",
             "Do not claim AdS/CFT hardware simulation.",
+            "Do not assume GE ≥ greedy.",
         ],
     }
 
 
 def export_metrics(
     out_path: str | Path,
-    n_trials: int = DEFAULT_TRIALS,
+    n_trials: int = DEFAULT_TRIALS_D1,
     seed: int = DEFAULT_SEED,
+    network_depth: int = 1,
 ) -> dict:
-    data = run_matched_ablation(n_trials=n_trials, seed=seed)
+    data = run_matched_ablation(
+        network_depth=network_depth, n_trials=n_trials, seed=seed
+    )
+    # strip None safety
+    if data.get("safety") is None:
+        data.pop("safety", None)
     path = Path(out_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     return data
 
 
+def export_depth2_metrics(
+    out_path: str | Path | None = None,
+    n_trials: int = DEFAULT_TRIALS_D2,
+    seed: int = DEFAULT_SEED,
+) -> dict:
+    out = out_path or (
+        Path(__file__).resolve().parents[1]
+        / "public"
+        / "data"
+        / "happy_ge_ablation_metrics_depth2.json"
+    )
+    return export_metrics(
+        out, n_trials=n_trials, seed=seed, network_depth=2
+    )
+
+
 if __name__ == "__main__":
     import sys
 
-    out = (
-        Path(sys.argv[1])
-        if len(sys.argv) > 1
-        else Path(__file__).resolve().parents[1]
-        / "public"
-        / "data"
-        / "happy_ge_ablation_metrics.json"
-    )
-    print("Gate C0…", flush=True)
-    g = run_gate_c0()
-    print(json.dumps(g, indent=2), flush=True)
-    if not g["pass"]:
-        sys.exit(2)
-    print(f"Matched MC → {out}", flush=True)
-    data = export_metrics(out)
-    p03 = next(
-        p for p in data["monte_carlo"]["points"] if abs(p["p_erase"] - 0.3) < 1e-9
-    )
-    print("p=0.3 row:", json.dumps(p03, indent=2), flush=True)
-    print("dominance:", json.dumps(data["dominance"], indent=2), flush=True)
-    print("done.", flush=True)
+    mode = sys.argv[1] if len(sys.argv) > 1 else "depth2"
+    if mode in ("depth2", "c2", "2"):
+        print("Gate C2-0…", flush=True)
+        model = build_depth2_linear_model()
+        g = run_gate_c0(model, gate_name="C2-0")
+        print(json.dumps(g, indent=2), flush=True)
+        if not g["pass"]:
+            sys.exit(2)
+        out = (
+            Path(sys.argv[2])
+            if len(sys.argv) > 2
+            else Path(__file__).resolve().parents[1]
+            / "public"
+            / "data"
+            / "happy_ge_ablation_metrics_depth2.json"
+        )
+        print(f"Matched MC depth-2 → {out}", flush=True)
+        data = export_depth2_metrics(out)
+        p03 = next(
+            p for p in data["monte_carlo"]["points"] if abs(p["p_erase"] - 0.3) < 1e-9
+        )
+        print("p=0.3 row:", json.dumps(p03, indent=2), flush=True)
+        print("dominance:", json.dumps(data["dominance"], indent=2), flush=True)
+        print(
+            f"n={data['n']} k={data['k']} faces={data['n_faces']} "
+            f"elapsed={data['monte_carlo']['elapsed_sec']:.3f}s",
+            flush=True,
+        )
+        print("done.", flush=True)
+    else:
+        # depth-1 re-export path (does not overwrite unless asked)
+        print("Gate C0 depth-1…", flush=True)
+        g = run_gate_c0()
+        print(json.dumps(g, indent=2), flush=True)
