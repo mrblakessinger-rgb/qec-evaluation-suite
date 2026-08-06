@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "phase": "E0",
+  "title": "Min-sum BP micro-lab on Hamming [7,4]",
+  "framing": "Classical min-sum BP micro-lab on Hamming [7,4] H; optional OSD-0; not HaPPY; not a threshold study",
+  "code": "Hamming_[7,4]",
+  "H_shape": [
+    3,
+    7
+  ],
+  "H": [
+    [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "H_notes": "Standard 3\u00d77 Hamming H; column j is binary representation of j+1 (all nonzero vectors in GF(2)^3).",
+  "bp": {
+    "algorithm": "normalized_min_sum",
+    "alpha": 0.75,
+    "max_iters": 50,
+    "L_channel": 20.0,
+    "early_stop": "syndrome_zero"
+  },
+  "osd0": {
+    "enabled": true,
+    "order": 0,
+    "singular_safeguard": true,
+    "singular_smoke_ok": true,
+    "note": "OSD-0 only after BP failure; syndrome-valid attempt, not ML."
+  },
+  "gate_zero_erasure": {
+    "zero_erasure_bp_success": true,
+    "pass": true,
+    "iters": 0
+  },
+  "monte_carlo": {
+    "matched_samples": true,
+    "seed": 42,
+    "n_trials_per_point": 500,
+    "trial_cap": 500,
+    "k_erase_levels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "elapsed_sec": 0.17859393599792384,
+    "points": [
+      {
+        "k_erase": 0,
+        "n_trials": 500,
+        "ge_success": 1.0,
+        "bp_success": 1.0,
+        "bp_osd0_success": 1.0,
+        "ge_successes": 500,
+        "bp_successes": 500,
+        "bp_osd0_successes": 500
+      },
+      {
+        "k_erase": 1,
+        "n_trials": 500,
+        "ge_success": 1.0,
+        "bp_success": 1.0,
+        "bp_osd0_success": 1.0,
+        "ge_successes": 500,
+        "bp_successes": 500,
+        "bp_osd0_successes": 500
+      },
+      {
+        "k_erase": 2,
+        "n_trials": 500,
+        "ge_success": 1.0,
+        "bp_success": 1.0,
+        "bp_osd0_success": 1.0,
+        "ge_successes": 500,
+        "bp_successes": 500,
+        "bp_osd0_successes": 500
+      },
+      {
+        "k_erase": 3,
+        "n_trials": 500,
+        "ge_success": 0.82,
+        "bp_success": 1.0,
+        "bp_osd0_success": 1.0,
+        "ge_successes": 410,
+        "bp_successes": 500,
+        "bp_osd0_successes": 500
+      }
+    ]
+  },
+  "notes": [
+    "Matched: same erasure mask \u2192 GE uniqueness, BP, BP+OSD0.",
+    "All-zero codeword channel; success = unique recovery of the zero word.",
+    "Not HaPPY; not a threshold study; BP/OSD0 not claimed to dominate GE."
+  ],
+  "prohibitions": [
+    "Not HaPPY.",
+    "No asymptotic threshold claims.",
+    "BP/OSD0 not claimed superior to GE.",
+    "OSD-0 is not maximum likelihood."
+  ]
+}
