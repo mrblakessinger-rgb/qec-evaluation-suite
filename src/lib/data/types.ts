@@ -277,6 +277,7 @@ export type HappyCodeMetrics = {
 export type HappyGeAblationPoint = {
   p_erase: number;
   n_trials: number;
+  mean_face_count?: number;
   greedy_central: number;
   greedy_full: number;
   ge_central: number;
@@ -295,7 +296,17 @@ export type HappyGeAblationMetrics = {
   network_depth: number;
   n: number;
   k: number;
-  gate_c0: {
+  n_faces?: number;
+  mean_face_count?: number;
+  gate_c0?: {
+    pass: boolean;
+    p_erase: number;
+    greedy_central: number;
+    greedy_full: number;
+    ge_central: number;
+    ge_full: number;
+  };
+  gate_c2_0?: {
     pass: boolean;
     p_erase: number;
     greedy_central: number;
@@ -309,10 +320,78 @@ export type HappyGeAblationMetrics = {
     n_trials_per_point: number;
     seed: number;
     elapsed_sec: number;
+    mean_face_count?: number;
     points: HappyGeAblationPoint[];
   };
   dominance?: {
     ge_rates_dominate_or_tie_greedy: boolean;
+    greedy_only_wins_observed: boolean;
+    note: string;
+  };
+  notes?: string[];
+};
+
+/** Phase C3 — uniform vs clustered k-matched × greedy vs GE */
+export type HappyGePatternStressPoint = {
+  mode: "uniform" | "clustered";
+  k: number;
+  n_trials: number;
+  greedy_central: number;
+  greedy_full: number;
+  ge_central: number;
+  ge_full: number;
+  both_ok_central: number;
+  greedy_only_central: number;
+  ge_only_central: number;
+  both_fail_central: number;
+  both_ok_full?: number;
+  greedy_only_full?: number;
+  ge_only_full?: number;
+  both_fail_full?: number;
+  n: number;
+  network_depth: number;
+  trials: number;
+  seed: number;
+};
+
+export type HappyGePatternStressMetrics = {
+  schema_version: number;
+  phase: string;
+  title: string;
+  framing: string;
+  network_depth: number;
+  n: number;
+  k_bulk: number;
+  k_values: number[];
+  modes: string[];
+  gate_c3_0: {
+    pass: boolean;
+    k?: number;
+    greedy_central: number;
+    greedy_full: number;
+    ge_central: number;
+    ge_full: number;
+  };
+  monte_carlo: {
+    matched_samples: boolean;
+    n_trials_per_cell: number;
+    seed: number;
+    elapsed_sec: number;
+    points: HappyGePatternStressPoint[];
+  };
+  k4_highlight?: {
+    k: number;
+    uniform_greedy_central: number;
+    uniform_ge_central: number;
+    clustered_greedy_central: number;
+    clustered_ge_central: number;
+    pattern_gap_greedy_central: number;
+    pattern_gap_ge_central: number;
+    greedy_only_uniform?: number;
+    greedy_only_clustered?: number;
+    note: string;
+  };
+  dominance?: {
     greedy_only_wins_observed: boolean;
     note: string;
   };

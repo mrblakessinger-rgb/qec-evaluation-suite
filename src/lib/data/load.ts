@@ -3,6 +3,7 @@ import type {
   GeometryLabData,
   HappyCodeMetrics,
   HappyGeAblationMetrics,
+  HappyGePatternStressMetrics,
   HyperbolicLabData,
   SurfaceBaselineData,
 } from "./types";
@@ -36,6 +37,18 @@ export function loadHappyCodeMetrics() {
 export function loadHappyGeAblationMetrics() {
   return fetchJson<HappyGeAblationMetrics>(
     "/data/happy_ge_ablation_metrics.json",
+  );
+}
+
+export function loadHappyGeAblationMetricsDepth2() {
+  return fetchJson<HappyGeAblationMetrics>(
+    "/data/happy_ge_ablation_metrics_depth2.json",
+  );
+}
+
+export function loadHappyGePatternStress() {
+  return fetchJson<HappyGePatternStressMetrics>(
+    "/data/happy_ge_pattern_stress.json",
   );
 }
 

@@ -4,16 +4,20 @@ import { HappyLiveDisk } from "@/components/qec/HappyLiveDisk";
 import { HappyTelemetryPanel } from "@/components/qec/HappyTelemetryPanel";
 import { HappyStressPanel } from "@/components/qec/HappyStressPanel";
 import { HappyGeAblationPanel } from "@/components/qec/HappyGeAblationPanel";
+import { HappyGePatternStressPanel } from "@/components/qec/HappyGePatternStressPanel";
 import {
   loadGeometryLab,
   loadHappyCodeMetrics,
   loadHappyGeAblationMetrics,
+  loadHappyGeAblationMetricsDepth2,
+  loadHappyGePatternStress,
   loadHyperbolicLab,
 } from "@/lib/data/load";
 import type {
   GeometryLabData,
   HappyCodeMetrics,
   HappyGeAblationMetrics,
+  HappyGePatternStressMetrics,
   HyperbolicLabData,
 } from "@/lib/data/types";
 import { cn, fmtNum } from "@/lib/utils";
@@ -28,6 +32,12 @@ export function GeometryLabToggle() {
   const [geAblation, setGeAblation] = useState<HappyGeAblationMetrics | null>(
     null,
   );
+  const [geAblationD2, setGeAblationD2] = useState<HappyGeAblationMetrics | null>(
+    null,
+  );
+  const [gePattern, setGePattern] = useState<HappyGePatternStressMetrics | null>(
+    null,
+  );
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,12 +46,16 @@ export function GeometryLabToggle() {
       loadHyperbolicLab(),
       loadHappyCodeMetrics(),
       loadHappyGeAblationMetrics().catch(() => null),
+      loadHappyGeAblationMetricsDepth2().catch(() => null),
+      loadHappyGePatternStress().catch(() => null),
     ])
-      .then(([g, h, hp, ge]) => {
+      .then(([g, h, hp, ge, ge2, gp]) => {
         setGeometry(g);
         setHyperbolic(h);
         setHappy(hp);
         setGeAblation(ge);
+        setGeAblationD2(ge2);
+        setGePattern(gp);
       })
       .catch((e: Error) => setErr(e.message));
   }, []);
@@ -97,6 +111,8 @@ export function GeometryLabToggle() {
             hyperbolic={hyperbolic}
             happy={happy}
             geAblation={geAblation}
+            geAblationD2={geAblationD2}
+            gePattern={gePattern}
           />
         )}
       </div>
@@ -214,10 +230,14 @@ function LayerC({
   hyperbolic,
   happy,
   geAblation,
+  geAblationD2,
+  gePattern,
 }: {
   hyperbolic: HyperbolicLabData;
   happy: HappyCodeMetrics | null;
   geAblation: HappyGeAblationMetrics | null;
+  geAblationD2: HappyGeAblationMetrics | null;
+  gePattern: HappyGePatternStressMetrics | null;
 }) {
   const inv = hyperbolic.open_patch.invariants;
   const highlight = hyperbolic.closed_surface_highlight;
@@ -228,7 +248,10 @@ function LayerC({
       {happy ? (
         <div className="space-y-6">
           <HappyTelemetryPanel data={happy} />
-          {geAblation ? <HappyGeAblationPanel data={geAblation} /> : null}
+          {geAblation ? (
+            <HappyGeAblationPanel data={geAblation} dataDepth2={geAblationD2} />
+          ) : null}
+          {gePattern ? <HappyGePatternStressPanel data={gePattern} /> : null}
           <HappyStressPanel />
           <div className="grid gap-4 lg:grid-cols-2">
             <HappyLiveDisk nBoundary={happy.n} kBulk={happy.k} />
